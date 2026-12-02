@@ -23,8 +23,8 @@ const CONFIG = {
   nombre: "mi vida",          // 👈 cambia por su nombre o apodo
   firma: "Tu novio que te adora", // 👈 cómo firmas
   anio: 2026,                  // año del calendario
-  diasListos: 2,               // 👈 hasta qué día está listo. Los demás siguen cerrados aunque llegue su fecha.
-                               //    Cuando termines el día 2, cámbialo a 2, y así.
+  diasListos: 24,              // cada día se abre solo a las 12:00 a. m. de su fecha (hora del celular).
+                               //    Bájalo si quieres mantener cerrados los días que aún no están listos.
 };
 
 const yt = (q) => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
@@ -36,11 +36,11 @@ const DIAS = [
   { dia: 2, tipo: "cancion", titulo: "M.A.I", artista: "Milo J",
     mensaje: "Gracias por salvarme, te amo mi niña ❤️", spotify: "35ttE4t8lQZA2vuCYDg4G7" },
 
-  { dia: 3, tipo: "cupon", titulo: "Vale por un abrazo infinito",
-    texto: "Canjeable en cualquier momento. No caduca. No tiene límite de tiempo. 🤗" },
-
-  { dia: 4, tipo: "reto", titulo: "Pregunta del día",
+  { dia: 3, tipo: "reto", titulo: "Pregunta del día",
     texto: "¿Cuál es tu recuerdo favorito de nosotros? Mándamelo por mensaje y yo te mando el mío 💌" },
+
+  { dia: 4, tipo: "cupon", titulo: "Vale por un abrazo infinito",
+    texto: "Canjeable en cualquier momento. No caduca. No tiene límite de tiempo. 🤗" },
 
   { dia: 5, tipo: "foto", titulo: "Uno de mis recuerdos favoritos",
     imagen: "fotos/dia5.jpg", texto: "Cada vez que veo esta foto sonrío como tonto." },

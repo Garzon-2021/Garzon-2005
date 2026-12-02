@@ -107,6 +107,12 @@
   const listo = d => d <= (CONFIG.diasListos ?? 24);
   const desbloqueado = d => PREVIEW || (listo(d) && hoy >= new Date(CONFIG.anio, 11, d));
   const esHoy = d => hoy.getFullYear() === CONFIG.anio && hoy.getMonth() === 11 && hoy.getDate() === d;
+  // Recarga sola a las 12:00 a. m. para abrir la puertita del nuevo día sin tener que refrescar
+  const medianoche = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + 1, 0, 0, 1);
+  setTimeout(() => location.reload(), medianoche - hoy);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && new Date() >= medianoche) location.reload();
+  });
   const iconos = { carta:"💌", cancion:"🎵", cupon:"🎟️", foto:"📸", reto:"✨" };
   const nombresTipo = { carta:"Carta", cancion:"Canción", cupon:"Vale", foto:"Recuerdo", reto:"Reto" };
 
