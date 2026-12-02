@@ -23,7 +23,7 @@
 // =====================================================================
 
 const CONFIG = {
-  nombre: "mi amor",          // 👈 cambia por su nombre o apodo
+  nombre: "mi vida",          // 👈 cambia por su nombre o apodo
   firma: "Tu novio que te adora", // 👈 cómo firmas
   anio: 2026,                  // año del calendario
 };
