@@ -15,6 +15,9 @@
 //              Ej: en https://open.spotify.com/track/4iV5W9uYEdYUVa79Axb7Rh
 //              el ID es 4iV5W9uYEdYUVa79Axb7Rh
 //    imagen  : ruta de la foto, ej: "fotos/dia5.jpg"
+//    textoBoton : texto del botón del enlace (en cartas y retos)
+//    it      : { titulo, texto, firma } versión en italiano, con botón para traducir
+//    empiezaEn : "it" o "es", idioma en que se abre un día con versión en italiano
 //
 //  Usa \n para hacer saltos de línea en los textos.
 // =====================================================================
@@ -28,8 +31,17 @@ const CONFIG = {
 const yt = (q) => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
 
 const DIAS = [
-  { dia: 1, tipo: "carta", titulo: "Empieza la cuenta regresiva",
-    texto: "Hola, preciosa.\n\nHoy empieza diciembre y quise regalarte algo pequeñito para cada día hasta Navidad. Cada puertita tiene un detalle: cartas, canciones, vales y recuerdos nuestros.\n\nProméteme que abrirás solo una por día 😌" },
+  { dia: 1, tipo: "carta", titulo: "Dos almas en el mismo camino",
+    texto: "Hoy empieza diciembre, y quiero empezar con algo que leí y que me hizo pensar en ti:\n\nNo hace mucho, ni siquiera nos conocíamos. Éramos simplemente dos almas caminando, sin que nadie nos viera. Y entonces, un día, sin previo aviso, nos encontramos en el mismo camino.\n\nDicen que ciertos encuentros te cambian la vida. Este es uno de ellos. Es extraño, lo sé, pero cuanto más te conozco, más olvido cómo era mi vida sin ti.\n\nY por eso estoy agradecido. Porque si amarte es un error, entonces que el mundo me juzgue.\n\nSoy muy afortunado de tenerte en mi vida ❤️\n\nP.D.: Este es el primer día de 24. Prométeme que abrirás solo una puertita por día 😌",
+    // Versión en italiano: la carta se abre en italiano y tiene un botón para traducirla.
+    // Cambia empiezaEn a "es" si prefieres que se abra en español.
+    empiezaEn: "it",
+    it: {
+      titulo: "Due anime sulla stessa strada",
+      texto: "Oggi inizia dicembre, e voglio cominciare con qualcosa che ho letto e che mi ha fatto pensare a te:\n\nNon molto tempo fa, non ci conoscevamo nemmeno. Eravamo semplicemente due anime che camminavano, senza che nessuno ci vedesse. E poi, un giorno, senza preavviso, ci siamo incontrati sulla stessa strada.\n\nDicono che certi incontri ti cambiano la vita. Questo è uno di quelli. È strano, lo so, ma più ti conosco, più dimentico com'era la mia vita senza di te.\n\nE per questo sono grato. Perché se amarti è un errore, allora che il mondo mi giudichi.\n\nSono molto fortunato ad averti nella mia vita ❤️\n\nP.S.: Questo è il primo giorno di 24. Promettimi che aprirai solo una porticina al giorno 😌",
+      firma: "Il tuo ragazzo che ti adora",
+    },
+    enlace: "https://www.instagram.com/reel/Dgay-3zR19r/", textoBoton: "Ver el video 🎬" },
 
   { dia: 2, tipo: "cancion", titulo: "Mi persona favorita", artista: "Alejandro Sanz & Camila Cabello",
     mensaje: "Porque eso eres tú: mi persona favorita.", enlace: yt("Mi persona favorita Alejandro Sanz Camila Cabello") },
