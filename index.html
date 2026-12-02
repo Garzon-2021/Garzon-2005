@@ -72,8 +72,6 @@
   .carta img{width:100%;border-radius:12px;margin:6px 0 12px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
   .cupon{border:2px dashed var(--door);border-radius:14px;padding:18px;text-align:center;margin-top:6px;background:#fff}
   .cupon .texto{font-size:1.1rem}
-  .idioma{float:right;margin:-2px 26px 0 0;border:1.5px solid var(--door);background:#fff;color:var(--door);
-          border-radius:999px;padding:4px 12px;font:600 .8rem inherit;cursor:pointer}
   .firma{font-family:"Dancing Script",cursive;font-size:1.5rem;text-align:right;margin-top:18px;color:var(--door2)}
   iframe{border:0;width:100%;border-radius:12px;margin-top:12px}
   footer{position:relative;z-index:1;text-align:center;padding:0 16px 30px;opacity:.7;font-size:.9rem}
@@ -168,30 +166,10 @@
       h += `<div class="texto">${esc(d.texto)}</div>`;
     } else {
       h += `<div class="texto">${esc(d.texto)}</div>`;
-      if (d.enlace) h += `<a class="boton" href="${esc(d.enlace)}" target="_blank" rel="noopener">${esc(d.textoBoton || "Abrir 🔗")}</a>`;
+      if (d.enlace) h += `<a class="boton" href="${esc(d.enlace)}" target="_blank" rel="noopener">Abrir 🔗</a>`;
     }
     if (d.tipo === "carta") h += `<div class="firma">— ${esc(CONFIG.firma)}</div>`;
     abrirModal(h);
-    if (d.it) bilingue(d);
-  }
-
-  // Días con versión en italiano: botón para cambiar de idioma
-  function bilingue(d) {
-    const es = { titulo: d.titulo, texto: d.texto, firma: CONFIG.firma };
-    const it = { titulo: d.it.titulo || d.titulo, texto: d.it.texto || d.texto, firma: d.it.firma || CONFIG.firma };
-    const btn = document.createElement("button");
-    btn.className = "idioma";
-    carta.querySelector(".etiqueta").after(btn);
-    let actual = d.empiezaEn === "es" ? "es" : "it";
-    const pinta = () => {
-      const v = actual === "it" ? it : es;
-      carta.querySelector("h2").textContent = v.titulo;
-      carta.querySelector(".texto").textContent = v.texto;
-      const f = carta.querySelector(".firma"); if (f) f.textContent = "— " + v.firma;
-      btn.textContent = actual === "it" ? "🇪🇸 Traducir al español" : "🇮🇹 Leggi in italiano";
-    };
-    btn.addEventListener("click", () => { actual = actual === "it" ? "es" : "it"; pinta(); });
-    pinta();
   }
 
   function mostrarMensaje(n) {

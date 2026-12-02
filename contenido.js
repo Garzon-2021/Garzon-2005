@@ -15,9 +15,6 @@
 //              Ej: en https://open.spotify.com/track/4iV5W9uYEdYUVa79Axb7Rh
 //              el ID es 4iV5W9uYEdYUVa79Axb7Rh
 //    imagen  : ruta de la foto, ej: "fotos/dia5.jpg"
-//    textoBoton : texto del botón del enlace (en cartas y retos)
-//    it      : { titulo, texto, firma } versión en italiano, con botón para traducir
-//    empiezaEn : "it" o "es", idioma en que se abre un día con versión en italiano
 //
 //  Usa \n para hacer saltos de línea en los textos.
 // =====================================================================
@@ -32,15 +29,7 @@ const yt = (q) => "https://www.youtube.com/results?search_query=" + encodeURICom
 
 const DIAS = [
   { dia: 1, tipo: "carta", titulo: "Nuestra cuarta Navidad",
-    texto: "Hola, señora.\n\nComienza diciembre y me gustaría darte un pequeño detalle cada día. Hoy comienzo con una carta chiquita para ti.\n\nTe amo. A pesar de todo, vamos a pasar otra Navidad juntos, ya nuestra cuarta Navidad compartiéndola los dos. Sé que muchas veces no nos entendemos, pero todos los días elegimos estar juntos, decidimos seguir adelante.\n\nYa son cuatro navidades donde hemos discutido, donde no nos hemos entendido, pero también cuatro comienzos de año con muchas metas en conjunto, cuatro navidades donde decidimos seguir creciendo juntos.\n\nY por eso, estoy agradecido. Porque si amarte es un error, que el mundo me juzgue.\n\nQué suerte tengo de tenerte en mi vida.\n\nP.D.: Este es el primero de 24 días. Prométeme que solo abrirás una ventanita cada día 😌",
-    // Versión en italiano: la carta se abre en italiano y tiene un botón para traducirla.
-    // Cambia empiezaEn a "es" si prefieres que se abra en español.
-    empiezaEn: "it",
-    it: {
-      titulo: "Il nostro quarto Natale",
-      texto: "Ciao, signora.\n\nInizia dicembre e mi piacerebbe farti un piccolo regalo ogni giorno. Oggi comincio con una letterina per te.\n\nTi amo. Nonostante tutto, passeremo un altro Natale insieme, ormai il nostro quarto Natale condiviso noi due. So che molte volte non ci capiamo, ma ogni giorno scegliamo di stare insieme, decidiamo di andare avanti.\n\nSono già quattro Natali in cui abbiamo litigato, in cui non ci siamo capiti, ma anche quattro inizi d'anno con tanti obiettivi insieme, quattro Natali in cui abbiamo deciso di continuare a crescere insieme.\n\nE per questo sono grato. Perché se amarti è un errore, che il mondo mi giudichi.\n\nChe fortuna ho ad averti nella mia vita.\n\nP.S.: Questo è il primo di 24 giorni. Promettimi che aprirai solo una finestrella al giorno 😌",
-      firma: "Il tuo ragazzo che ti adora",
-    } },
+    texto: "Hola, señora.\n\nComienza diciembre y me gustaría darte un pequeño detalle cada día. Hoy comienzo con una carta chiquita para ti.\n\nTe amo. A pesar de todo, vamos a pasar otra Navidad juntos, ya nuestra cuarta Navidad compartiéndola los dos. Sé que muchas veces no nos entendemos, pero todos los días elegimos estar juntos, decidimos seguir adelante.\n\nYa son cuatro navidades donde hemos discutido, donde no nos hemos entendido, pero también cuatro comienzos de año con muchas metas en conjunto, cuatro navidades donde decidimos seguir creciendo juntos.\n\nY por eso, estoy agradecido. Porque si amarte es un error, que el mundo me juzgue.\n\nQué suerte tengo de tenerte en mi vida.\n\nP.D.: Este es el primero de 24 días. Prométeme que solo abrirás una ventanita cada día 😌" },
 
   { dia: 2, tipo: "cancion", titulo: "Mi persona favorita", artista: "Alejandro Sanz & Camila Cabello",
     mensaje: "Porque eso eres tú: mi persona favorita.", enlace: yt("Mi persona favorita Alejandro Sanz Camila Cabello") },
