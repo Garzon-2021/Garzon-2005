@@ -31,17 +31,16 @@ const CONFIG = {
 const yt = (q) => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
 
 const DIAS = [
-  { dia: 1, tipo: "carta", titulo: "Dos almas en el mismo camino",
-    texto: "Hoy empieza diciembre, y quiero empezar con algo que leí y que me hizo pensar en ti:\n\nNo hace mucho, ni siquiera nos conocíamos. Éramos simplemente dos almas caminando, sin que nadie nos viera. Y entonces, un día, sin previo aviso, nos encontramos en el mismo camino.\n\nDicen que ciertos encuentros te cambian la vida. Este es uno de ellos. Es extraño, lo sé, pero cuanto más te conozco, más olvido cómo era mi vida sin ti.\n\nY por eso estoy agradecido. Porque si amarte es un error, entonces que el mundo me juzgue.\n\nSoy muy afortunado de tenerte en mi vida ❤️\n\nP.D.: Este es el primer día de 24. Prométeme que abrirás solo una puertita por día 😌",
+  { dia: 1, tipo: "carta", titulo: "Nuestra cuarta Navidad",
+    texto: "Hola, señora.\n\nComienza diciembre y me gustaría darte un pequeño detalle cada día. Hoy comienzo con una carta chiquita para ti.\n\nTe amo. A pesar de todo, vamos a pasar otra Navidad juntos, ya nuestra cuarta Navidad compartiéndola los dos. Sé que muchas veces no nos entendemos, pero todos los días elegimos estar juntos, decidimos seguir adelante.\n\nYa son cuatro navidades donde hemos discutido, donde no nos hemos entendido, pero también cuatro comienzos de año con muchas metas en conjunto, cuatro navidades donde decidimos seguir creciendo juntos.\n\nY por eso, estoy agradecido. Porque si amarte es un error, que el mundo me juzgue.\n\nQué suerte tengo de tenerte en mi vida.\n\nP.D.: Este es el primero de 24 días. Prométeme que solo abrirás una ventanita cada día 😌",
     // Versión en italiano: la carta se abre en italiano y tiene un botón para traducirla.
     // Cambia empiezaEn a "es" si prefieres que se abra en español.
     empiezaEn: "it",
     it: {
-      titulo: "Due anime sulla stessa strada",
-      texto: "Oggi inizia dicembre, e voglio cominciare con qualcosa che ho letto e che mi ha fatto pensare a te:\n\nNon molto tempo fa, non ci conoscevamo nemmeno. Eravamo semplicemente due anime che camminavano, senza che nessuno ci vedesse. E poi, un giorno, senza preavviso, ci siamo incontrati sulla stessa strada.\n\nDicono che certi incontri ti cambiano la vita. Questo è uno di quelli. È strano, lo so, ma più ti conosco, più dimentico com'era la mia vita senza di te.\n\nE per questo sono grato. Perché se amarti è un errore, allora che il mondo mi giudichi.\n\nSono molto fortunato ad averti nella mia vita ❤️\n\nP.S.: Questo è il primo giorno di 24. Promettimi che aprirai solo una porticina al giorno 😌",
+      titulo: "Il nostro quarto Natale",
+      texto: "Ciao, signora.\n\nInizia dicembre e mi piacerebbe farti un piccolo regalo ogni giorno. Oggi comincio con una letterina per te.\n\nTi amo. Nonostante tutto, passeremo un altro Natale insieme, ormai il nostro quarto Natale condiviso noi due. So che molte volte non ci capiamo, ma ogni giorno scegliamo di stare insieme, decidiamo di andare avanti.\n\nSono già quattro Natali in cui abbiamo litigato, in cui non ci siamo capiti, ma anche quattro inizi d'anno con tanti obiettivi insieme, quattro Natali in cui abbiamo deciso di continuare a crescere insieme.\n\nE per questo sono grato. Perché se amarti è un errore, che il mondo mi giudichi.\n\nChe fortuna ho ad averti nella mia vita.\n\nP.S.: Questo è il primo di 24 giorni. Promettimi che aprirai solo una finestrella al giorno 😌",
       firma: "Il tuo ragazzo che ti adora",
-    },
-    enlace: "https://www.instagram.com/reel/Dgay-3zR19r/", textoBoton: "Ver el video 🎬" },
+    } },
 
   { dia: 2, tipo: "cancion", titulo: "Mi persona favorita", artista: "Alejandro Sanz & Camila Cabello",
     mensaje: "Porque eso eres tú: mi persona favorita.", enlace: yt("Mi persona favorita Alejandro Sanz Camila Cabello") },
