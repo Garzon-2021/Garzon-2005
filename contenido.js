@@ -23,6 +23,8 @@ const CONFIG = {
   nombre: "mi vida",          // 👈 cambia por su nombre o apodo
   firma: "Tu novio que te adora", // 👈 cómo firmas
   anio: 2026,                  // año del calendario
+  diasListos: 1,               // 👈 hasta qué día está listo. Los demás siguen cerrados aunque llegue su fecha.
+                               //    Cuando termines el día 2, cámbialo a 2, y así.
 };
 
 const yt = (q) => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);

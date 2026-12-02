@@ -104,7 +104,8 @@
   try { abiertos = JSON.parse(localStorage.getItem(CLAVE)) || []; } catch (e) {}
   const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(abiertos)); } catch (e) {} };
 
-  const desbloqueado = d => PREVIEW || hoy >= new Date(CONFIG.anio, 11, d);
+  const listo = d => d <= (CONFIG.diasListos ?? 24);
+  const desbloqueado = d => PREVIEW || (listo(d) && hoy >= new Date(CONFIG.anio, 11, d));
   const esHoy = d => hoy.getFullYear() === CONFIG.anio && hoy.getMonth() === 11 && hoy.getDate() === d;
   const iconos = { carta:"💌", cancion:"🎵", cupon:"🎟️", foto:"📸", reto:"✨" };
   const nombresTipo = { carta:"Carta", cancion:"Canción", cupon:"Vale", foto:"Recuerdo", reto:"Reto" };
@@ -129,7 +130,7 @@
     b.innerHTML = `<div class="dentro">${iconos[info.tipo] || "🎁"}<small>${nombresTipo[info.tipo] || ""}</small></div>
                    <div class="puerta"><span class="lazo"></span><span class="num">${n}</span></div>`;
     if (!desbloqueado(n)) b.classList.add("bloq");
-    if (esHoy(n) && !abiertos.includes(n)) b.classList.add("hoy");
+    if (esHoy(n) && listo(n) && !abiertos.includes(n)) b.classList.add("hoy");
     if (abiertos.includes(n) && desbloqueado(n)) b.classList.add("abierta");
     b.addEventListener("click", () => abrir(n, b, info));
     grid.appendChild(b);
@@ -176,7 +177,7 @@
     const frases = ["¡Ey, todavía no! 🙈", "Paciencia, mi amor 😌", "¡No hagas trampa! 😏", "Ya casi... pero no 🎁"];
     abrirModal(`<button class="cerrar" aria-label="Cerrar">×</button>
       <h2>${frases[n % frases.length]}</h2>
-      <div class="texto">Esta puertita se abre el <b>${n} de diciembre</b>.</div>`);
+      <div class="texto">${hoy >= new Date(CONFIG.anio, 11, n) ? "Esta puertita todavía se está preparando. ¡Vuelve pronto! 🎁" : `Esta puertita se abre el <b>${n} de diciembre</b>.`}</div>`);
   }
 
   const velo = document.getElementById("velo"), carta = document.getElementById("carta");
