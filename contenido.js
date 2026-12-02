@@ -23,7 +23,7 @@ const CONFIG = {
   nombre: "mi vida",          // 👈 cambia por su nombre o apodo
   firma: "Tu novio que te adora", // 👈 cómo firmas
   anio: 2026,                  // año del calendario
-  diasListos: 1,               // 👈 hasta qué día está listo. Los demás siguen cerrados aunque llegue su fecha.
+  diasListos: 2,               // 👈 hasta qué día está listo. Los demás siguen cerrados aunque llegue su fecha.
                                //    Cuando termines el día 2, cámbialo a 2, y así.
 };
 
@@ -33,8 +33,8 @@ const DIAS = [
   { dia: 1, tipo: "carta", titulo: "Nuestra cuarta Navidad",
     texto: "Hola, señora.\n\nComienza diciembre y me gustaría darte un pequeño detalle cada día. Hoy comienzo con una carta chiquita para ti.\n\nTe amo. A pesar de todo, vamos a pasar otra Navidad juntos, ya nuestra cuarta Navidad compartiéndola los dos. Sé que muchas veces no nos entendemos, pero todos los días elegimos estar juntos, decidimos seguir adelante.\n\nYa son cuatro navidades donde hemos discutido, donde no nos hemos entendido, pero también cuatro comienzos de año con muchas metas en conjunto, cuatro navidades donde decidimos seguir creciendo juntos.\n\nY por eso, estoy agradecido. Porque si amarte es un error, que el mundo me juzgue.\n\nQué suerte tengo de tenerte en mi vida.\n\nP.D.: Este es el primero de 24 días. Prométeme que solo abrirás una ventanita cada día 😌" },
 
-  { dia: 2, tipo: "cancion", titulo: "Mi persona favorita", artista: "Alejandro Sanz & Camila Cabello",
-    mensaje: "Porque eso eres tú: mi persona favorita.", enlace: yt("Mi persona favorita Alejandro Sanz Camila Cabello") },
+  { dia: 2, tipo: "cancion", titulo: "M.A.I", artista: "Milo J",
+    mensaje: "Gracias por salvarme, te amo mi niña ❤️", spotify: "35ttE4t8lQZA2vuCYDg4G7" },
 
   { dia: 3, tipo: "cupon", titulo: "Vale por un abrazo infinito",
     texto: "Canjeable en cualquier momento. No caduca. No tiene límite de tiempo. 🤗" },
