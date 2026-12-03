@@ -38,7 +38,7 @@ const DIAS = [
 
   { dia: 3, tipo: "foto", titulo: "Nuestra primera Navidad juntos",
     imagen: "fotos/dia3.jpg",
-    texto: "¿Te acuerdas? Nuestra primera Navidad juntos 🎄\n\nEsa vez no sabíamos todo lo que vendría después, pero ya estábamos así: pegaditos, haciendo caras y felices de estar juntos.\n\nDesde ahí, cada diciembre tiene un pedacito de ese momento. Gracias por ser mi Navidad favorita, mi vida ❤️" },
+    texto: "¿Te acuerdas de nuestra primera Navidad juntos?\n\nNo sabíamos por todo lo que íbamos a pasar, éramos más chiquitos y con tantas cosas por vivir.\n\nQuién lo diría que íbamos a pasar tantas navidades juntos 🤍." },
 
   { dia: 4, tipo: "cupon", titulo: "Vale por un abrazo infinito",
     texto: "Canjeable en cualquier momento. No caduca. No tiene límite de tiempo. 🤗" },
