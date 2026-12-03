@@ -36,8 +36,9 @@ const DIAS = [
   { dia: 2, tipo: "cancion", titulo: "M.A.I", artista: "Milo J",
     mensaje: "Gracias por salvarme, te amo mi niña ❤️", spotify: "35ttE4t8lQZA2vuCYDg4G7" },
 
-  { dia: 3, tipo: "reto", titulo: "Pregunta del día",
-    texto: "¿Cuál es tu recuerdo favorito de nosotros? Mándamelo por mensaje y yo te mando el mío 💌" },
+  { dia: 3, tipo: "foto", titulo: "Nuestra primera Navidad juntos",
+    imagen: "fotos/dia3.jpg",
+    texto: "¿Te acuerdas? Nuestra primera Navidad juntos 🎄\n\nEsa vez no sabíamos todo lo que vendría después, pero ya estábamos así: pegaditos, haciendo caras y felices de estar juntos.\n\nDesde ahí, cada diciembre tiene un pedacito de ese momento. Gracias por ser mi Navidad favorita, mi vida ❤️" },
 
   { dia: 4, tipo: "cupon", titulo: "Vale por un abrazo infinito",
     texto: "Canjeable en cualquier momento. No caduca. No tiene límite de tiempo. 🤗" },
