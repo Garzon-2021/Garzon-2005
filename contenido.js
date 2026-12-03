@@ -20,7 +20,7 @@
 // =====================================================================
 
 const CONFIG = {
-  nombre: "mi vida",          // 👈 cambia por su nombre o apodo
+  nombre: "mi noviecita",     // 👈 cambia por su nombre o apodo
   firma: "Tu novio que te adora", // 👈 cómo firmas
   anio: 2026,                  // año del calendario
   diasListos: 24,              // cada día se abre solo a las 12:00 a. m. de su fecha (hora del celular).
