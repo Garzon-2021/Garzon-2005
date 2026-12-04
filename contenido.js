@@ -40,8 +40,9 @@ const DIAS = [
     imagen: "fotos/dia3.jpg",
     texto: "¿Te acuerdas de nuestra primera Navidad juntos?\n\nNo sabíamos por todo lo que íbamos a pasar, éramos más chiquitos y con tantas cosas por vivir.\n\nQuién lo diría que íbamos a pasar tantas navidades juntos 🤍." },
 
-  { dia: 4, tipo: "cupon", titulo: "Vale por un abrazo infinito",
-    texto: "Canjeable en cualquier momento. No caduca. No tiene límite de tiempo. 🤗" },
+  { dia: 4, tipo: "valecomida", titulo: "Vale por una comida",
+    imagen: "fotos/dia4-vale.webp", premio: "Una comida donde tú quieras",
+    texto: "Tú eliges el lugar y yo invito. Es de un solo uso, así que escoge bien 😌" },
 
   { dia: 5, tipo: "foto", titulo: "Uno de mis recuerdos favoritos",
     imagen: "fotos/dia5.jpg", texto: "Cada vez que veo esta foto sonrío como tonto." },

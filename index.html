@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calendario de Adviento</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600&family=Amatic+SC:wght@700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg1:#3b0d1a; --bg2:#6b1630; --gold:#f2c46d; --cream:#fff6ec;
@@ -90,6 +90,28 @@
   .cupon .texto{font-size:1.1rem}
   .firma{font-family:"Dancing Script",cursive;font-size:1.5rem;text-align:right;margin-top:18px;color:var(--door2)}
   iframe{border:0;width:100%;border-radius:12px;margin-top:12px}
+  /* Vale por una comida (día 4) */
+  .vale{position:relative;margin:4px -6px 10px;container-type:inline-size}
+  .vale img{display:block;width:100%;margin:0;box-shadow:none;border-radius:0;filter:drop-shadow(0 6px 14px rgba(0,0,0,.18))}
+  .vale .escrito{position:absolute;left:53%;right:6%;top:27%;bottom:12%;display:flex;flex-direction:column;
+                 justify-content:flex-start;gap:2cqw;font-family:"Amatic SC",cursive;font-weight:700;color:#1d1b1f;
+                 line-height:1;text-align:left}
+  .vale .premio{font-size:6.6cqw}
+  .vale .lugar{font-size:5.8cqw;color:var(--door);word-break:break-word}
+  .vale .sello{position:absolute;right:4%;top:6%;transform:rotate(-10deg);font-family:"Amatic SC",cursive;font-weight:700;
+               font-size:5.4cqw;color:var(--door);border:2px solid var(--door);border-radius:8px;padding:.4cqw 2cqw;opacity:.85}
+  .vale.usado .sello{color:#5a5a5a;border-color:#5a5a5a}
+  .formvale{margin-top:10px}
+  .formvale label{display:block;font-weight:600;margin-bottom:6px}
+  .formvale textarea{width:100%;min-height:72px;border:2px solid rgba(163,33,63,.35);border-radius:12px;padding:10px 12px;
+                     font:inherit;font-size:1rem;color:var(--ink);background:#fff;resize:vertical}
+  .formvale textarea:focus{outline:none;border-color:var(--door)}
+  .acciones{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .acciones button,.acciones a{flex:1 1 180px;border:0;cursor:pointer;font:inherit;font-weight:600;font-size:.95rem;
+        padding:11px 14px;border-radius:999px;text-align:center;text-decoration:none;background:var(--door);color:#fff}
+  .acciones .sec{background:#fff;color:var(--door);box-shadow:inset 0 0 0 2px var(--door)}
+  .acciones .wa{background:#1f8a4c}
+  .nota{font-size:.85rem;opacity:.7;margin:.6rem 0 0}
   footer{position:relative;z-index:1;text-align:center;padding:0 16px 30px;opacity:.7;font-size:.9rem}
 </style>
 </head>
@@ -141,7 +163,7 @@
     candado: '<rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1"/>',
     corazon: '<path d="M12 20s-7-4.3-8.9-8.6C1.8 8.3 3.7 5 7 5c1.9 0 3.3 1 4.1 2.2h1.8C13.7 6 15.1 5 17 5c3.3 0 5.2 3.3 3.9 6.4C19 15.7 12 20 12 20z"/>',
   };
-  const nombresTipo = { carta:"Carta", cancion:"Canción", cupon:"Vale", foto:"Recuerdo", reto:"Reto" };
+  const nombresTipo = { valecomida:"Vale", carta:"Carta", cancion:"Canción", cupon:"Vale", foto:"Recuerdo", reto:"Reto" };
 
   document.getElementById("nombre").textContent = CONFIG.nombre;
 
@@ -174,9 +196,10 @@
     b.className = "casilla";
     b.setAttribute("aria-label", "Día " + n);
     const bloq = !desbloqueado(n), visto = abiertos.includes(n) && !bloq;
+    const tipoIcono = info.tipo === "valecomida" ? "cupon" : info.tipo;
     b.innerHTML = `<div class="giro">
         <div class="puerta"><span class="lazo">${svg(bloq ? ICON.candado : ICON.regalo)}</span><span class="num">${n}</span>${visto ? `<span class="visto">${svg(ICON.corazon)}</span>` : ""}</div>
-        <div class="dentro">${svg(ICON[info.tipo] || ICON.regalo)}<small>${nombresTipo[info.tipo] || "Sorpresa"}</small></div>
+        <div class="dentro">${svg(ICON[tipoIcono] || ICON.regalo)}<small>${nombresTipo[info.tipo] || "Sorpresa"}</small></div>
       </div>`;
     if (bloq) b.classList.add("bloq");
     if (esHoy(n) && listo(n) && !abiertos.includes(n)) b.classList.add("hoy");
@@ -216,6 +239,10 @@
     } else if (d.tipo === "cupon") {
       h += `<div class="cupon">${svg(ICON.cupon)}<div class="texto">${esc(d.texto)}</div>
             <p style="margin:.8rem 0 0;font-size:.85rem;opacity:.7">Enséñame este vale para canjearlo</p></div>`;
+    } else if (d.tipo === "valecomida") {
+      abrirModal(h + `<div id="valeZona"></div>`);
+      pintarVale(d);
+      return;
     } else if (d.tipo === "foto") {
       if (d.imagen) h += `<img src="${esc(d.imagen)}" alt="" onerror="this.remove()">`;
       h += `<div class="texto">${esc(d.texto)}</div>`;
@@ -225,6 +252,96 @@
     }
     if (d.tipo === "carta") h += `<div class="firma">— ${esc(CONFIG.firma)}</div>`;
     abrirModal(h);
+  }
+
+  // ---------- Vale por una comida: ella escribe el lugar, queda guardado en su celular ----------
+  const CLAVE_VALE = "adviento-vale-comida-" + CONFIG.anio;
+  const leerVale = () => { try { return JSON.parse(localStorage.getItem(CLAVE_VALE)) || {}; } catch (e) { return {}; } };
+  const guardarVale = v => { try { localStorage.setItem(CLAVE_VALE, JSON.stringify(v)); } catch (e) {} };
+
+  function pintarVale(d) {
+    const zona = document.getElementById("valeZona");
+    if (!zona) return;
+    const v = leerVale();
+    const sello = v.usado ? "Ya usado ✓" : "Válido 1 vez";
+    let h = `<div class="vale${v.usado ? " usado" : ""}">
+        <img src="${esc(d.imagen)}" alt="Vale por una comida">
+        <div class="escrito"><span class="premio">${esc(d.premio)}</span>
+          ${v.lugar ? `<span class="lugar">📍 ${esc(v.lugar)}</span>` : ""}</div>
+        <span class="sello">${sello}</span>
+      </div>`;
+    if (!v.lugar) {
+      h += `<div class="texto">${esc(d.texto)}</div>
+        <div class="formvale">
+          <label for="lugarVale">¿A dónde quieres ir a comer?</label>
+          <textarea id="lugarVale" maxlength="70" placeholder="Escribe el lugar o lo que se te antoje…"></textarea>
+          <div class="acciones"><button id="elegirVale" type="button">Elegir este lugar</button></div>
+          <p class="nota">Ojo: cuando lo elijas ya no se puede cambiar.</p>
+        </div>`;
+    } else {
+      const msg = `Mi vale del día 4 🎟️: ${d.premio.toLowerCase()}. Elijo: ${v.lugar} 🍽️`;
+      h += `<div class="texto">${v.usado ? "Este vale ya lo usamos. ¡Gracias por la comida juntos! 🤍" : "¡Listo! Ya elegiste. Guárdalo y enséñamelo cuando lo quieras usar 😌"}</div>
+        <div class="acciones">
+          <button id="guardarImg" type="button">Guardar el vale en mi celular</button>
+          <a class="wa" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Mandárselo por WhatsApp</a>
+          ${v.usado ? "" : `<button id="usarVale" class="sec" type="button">Ya lo usamos</button>`}
+        </div>`;
+    }
+    zona.innerHTML = h;
+
+    const elegir = document.getElementById("elegirVale");
+    if (elegir) elegir.addEventListener("click", () => {
+      const t = document.getElementById("lugarVale").value.trim();
+      if (!t) { document.getElementById("lugarVale").focus(); return; }
+      guardarVale({ lugar: t, fecha: new Date().toISOString() });
+      pintarVale(d);
+    });
+    const usar = document.getElementById("usarVale");
+    if (usar) usar.addEventListener("click", () => {
+      if (!usar.dataset.ok) { usar.dataset.ok = "1"; usar.textContent = "¿Segura? Toca otra vez"; return; }
+      const v2 = leerVale(); v2.usado = new Date().toISOString(); guardarVale(v2); pintarVale(d);
+    });
+    const g = document.getElementById("guardarImg");
+    if (g) g.addEventListener("click", () => guardarImagenVale(d, leerVale(), g));
+  }
+
+  async function guardarImagenVale(d, v, boton) {
+    const txt = boton.textContent; boton.textContent = "Preparando…";
+    try {
+      await document.fonts.load('700 40px "Amatic SC"');
+      const img = new Image(); img.src = d.imagen; await img.decode();
+      const c = document.createElement("canvas"); c.width = img.naturalWidth; c.height = img.naturalHeight;
+      const x = c.getContext("2d"), W = c.width, H = c.height;
+      x.drawImage(img, 0, 0);
+      const izq = W * .53, ancho = W * .41;
+      const lineas = (texto, tam) => {
+        x.font = `700 ${tam}px "Amatic SC", cursive`;
+        const pal = texto.split(" "), out = []; let l = "";
+        for (const p of pal) { const t = l ? l + " " + p : p; if (x.measureText(t).width > ancho && l) { out.push(l); l = p; } else l = t; }
+        if (l) out.push(l); return out;
+      };
+      let y = H * .27;
+      x.fillStyle = "#1d1b1f"; x.textBaseline = "top";
+      const t1 = W * .066; for (const l of lineas(d.premio, t1)) { x.font = `700 ${t1}px "Amatic SC"`; x.fillText(l, izq, y); y += t1 * 1.02; }
+      y += W * .02;
+      x.fillStyle = "#a3213f";
+      const t2 = W * .058; for (const l of lineas("📍 " + v.lugar, t2)) { x.font = `700 ${t2}px "Amatic SC"`; x.fillText(l, izq, y); y += t2 * 1.02; }
+      x.save(); x.translate(W * .835, H * .13); x.rotate(-10 * Math.PI / 180);
+      x.font = `700 ${W * .054}px "Amatic SC"`; const s = v.usado ? "Ya usado ✓" : "Válido 1 vez";
+      const sw = x.measureText(s).width + W * .04, sh = W * .07;
+      x.strokeStyle = x.fillStyle = v.usado ? "#5a5a5a" : "#a3213f"; x.lineWidth = 4;
+      x.strokeRect(-sw / 2, -sh / 2, sw, sh); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(s, 0, 2);
+      x.restore();
+      const blob = await new Promise(r => c.toBlob(r, "image/png"));
+      const file = new File([blob], "vale-comida.png", { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: "Vale por una comida" });
+      } else {
+        const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "vale-comida.png";
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      }
+    } catch (e) { /* si cancela el menú de compartir no pasa nada */ }
+    boton.textContent = txt;
   }
 
   function mostrarMensaje(n) {
