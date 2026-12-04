@@ -313,7 +313,7 @@
         if (!(navigator.canShare && navigator.canShare({ files: [file] }))) return;
         env.hidden = false;
         const wa = document.getElementById("waTexto");
-        if (wa) { wa.textContent = "Mandárselo solo en texto"; wa.classList.replace("wa", "sec"); }
+        if (wa) wa.remove();   // con imagen ya no hace falta el botón de solo texto
         env.addEventListener("click", () => {
           navigator.share({ files: [file], text: msg }).catch(() => {});
         });
