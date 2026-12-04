@@ -283,7 +283,8 @@
       h += `<div class="texto">${v.usado ? "Este vale ya lo usamos. ¡Gracias por la comida juntos! 🤍" : "¡Listo! Ya elegiste. Guárdalo y enséñamelo cuando lo quieras usar 😌"}</div>
         <div class="acciones">
           <button id="guardarImg" type="button">Guardar el vale en mi celular</button>
-          <a class="wa" href="https://wa.me/${CONFIG.whatsapp || ""}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Mandárselo por WhatsApp</a>
+          <button id="enviarImg" class="wa" type="button" hidden>Mandárselo con la foto del vale</button>
+          <a class="wa" id="waTexto" href="https://wa.me/${CONFIG.whatsapp || ""}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Mandárselo por WhatsApp</a>
           ${v.usado ? "" : `<button id="usarVale" class="sec" type="button">Ya lo usamos</button>`}
         </div>`;
     }
@@ -303,11 +304,24 @@
     });
     const g = document.getElementById("guardarImg");
     if (g) g.addEventListener("click", () => guardarImagenVale(d, leerVale(), g));
+    // Compartir la imagen + texto (el menú del celular deja escoger WhatsApp y su chat).
+    // La imagen se prepara antes para que el toque abra el menú al instante (Safari lo exige).
+    const env = document.getElementById("enviarImg");
+    if (env && v.lugar) {
+      const msg = `Mi vale del día 4 🎟️: ${d.premio.toLowerCase()}. Elijo: ${v.lugar} 🍽️`;
+      crearImagenVale(d, v).then(file => {
+        if (!(navigator.canShare && navigator.canShare({ files: [file] }))) return;
+        env.hidden = false;
+        const wa = document.getElementById("waTexto");
+        if (wa) { wa.textContent = "Mandárselo solo en texto"; wa.classList.replace("wa", "sec"); }
+        env.addEventListener("click", () => {
+          navigator.share({ files: [file], text: msg }).catch(() => {});
+        });
+      }).catch(() => {});
+    }
   }
 
-  async function guardarImagenVale(d, v, boton) {
-    const txt = boton.textContent; boton.textContent = "Preparando…";
-    try {
+  async function crearImagenVale(d, v) {
       await document.fonts.load('700 40px "Amatic SC"');
       const img = new Image(); img.src = d.imagen; await img.decode();
       const c = document.createElement("canvas"); c.width = img.naturalWidth; c.height = img.naturalHeight;
@@ -333,7 +347,13 @@
       x.strokeRect(-sw / 2, -sh / 2, sw, sh); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(s, 0, 2);
       x.restore();
       const blob = await new Promise(r => c.toBlob(r, "image/png"));
-      const file = new File([blob], "vale-comida.png", { type: "image/png" });
+      return new File([blob], "vale-comida.png", { type: "image/png" });
+  }
+
+  async function guardarImagenVale(d, v, boton) {
+    const txt = boton.textContent; boton.textContent = "Preparando…";
+    try {
+      const file = await crearImagenVale(d, v), blob = file;
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         await navigator.share({ files: [file], title: "Vale por una comida" });
       } else {
