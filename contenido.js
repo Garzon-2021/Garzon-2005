@@ -23,6 +23,7 @@ const CONFIG = {
   nombre: "mi noviecita",     // 👈 cambia por su nombre o apodo
   firma: "Tu novio que te adora", // 👈 cómo firmas
   anio: 2026,                  // año del calendario
+  whatsapp: "573246699629",    // tu número de WhatsApp (sin + ni espacios) para que te lleguen sus respuestas
   diasListos: 24,              // cada día se abre solo a las 12:00 a. m. de su fecha (hora del celular).
                                //    Bájalo si quieres mantener cerrados los días que aún no están listos.
 };

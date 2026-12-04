@@ -283,7 +283,7 @@
       h += `<div class="texto">${v.usado ? "Este vale ya lo usamos. ¡Gracias por la comida juntos! 🤍" : "¡Listo! Ya elegiste. Guárdalo y enséñamelo cuando lo quieras usar 😌"}</div>
         <div class="acciones">
           <button id="guardarImg" type="button">Guardar el vale en mi celular</button>
-          <a class="wa" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Mandárselo por WhatsApp</a>
+          <a class="wa" href="https://wa.me/${CONFIG.whatsapp || ""}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Mandárselo por WhatsApp</a>
           ${v.usado ? "" : `<button id="usarVale" class="sec" type="button">Ya lo usamos</button>`}
         </div>`;
     }
