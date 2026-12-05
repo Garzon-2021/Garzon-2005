@@ -101,6 +101,22 @@
   .vale .sello{position:absolute;right:4%;top:6%;transform:rotate(-10deg);font-family:"Amatic SC",cursive;font-weight:700;
                font-size:5.4cqw;color:var(--door);border:2px solid var(--door);border-radius:8px;padding:.4cqw 2cqw;opacity:.85}
   .vale.usado .sello{color:#5a5a5a;border-color:#5a5a5a}
+  /* Spider-Man en moto (día 5) */
+  .viaje{background:#f6f2ea;border:3px solid #1d1b1f;border-radius:18px;padding:6px;margin:4px 0 12px;position:relative}
+  .viaje svg{display:block;width:100%;height:auto}
+  .viaje .estado{font-family:"Amatic SC",cursive;font-weight:700;font-size:1.7rem;color:#1d1b1f;text-align:center;line-height:1.1;margin:2px 0 4px}
+  .viaje .falta{text-align:center;font-weight:600;color:var(--door);font-size:.95rem;margin-bottom:6px}
+  .barra{height:10px;border-radius:99px;background:#e6ddd0;border:2px solid #1d1b1f;margin:0 10px 8px;overflow:hidden}
+  .barra i{display:block;height:100%;background:linear-gradient(90deg,#d6293b,#1f3fbf);width:0}
+  #rider .rueda{transform-box:fill-box;transform-origin:center;animation:gira .6s linear infinite}
+  #rider .humo{animation:humo 1.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+  .llegado #rider .rueda{animation:none}
+  .llegado #rider .humo{display:none}
+  @keyframes gira{to{transform:rotate(360deg)}}
+  @keyframes humo{0%{opacity:.7;transform:translateX(0) scale(.6)}100%{opacity:0;transform:translateX(-14px) scale(1.4)}}
+  #corazonCasa{opacity:0;transform-box:fill-box;transform-origin:center bottom}
+  .llegado #corazonCasa{opacity:1;animation:late 1.1s ease-in-out infinite}
+  @keyframes late{50%{transform:scale(1.25)}}
   .formvale{margin-top:10px}
   .formvale label{display:block;font-weight:600;margin-bottom:6px}
   .formvale textarea{width:100%;min-height:72px;border:2px solid rgba(163,33,63,.35);border-radius:12px;padding:10px 12px;
@@ -163,7 +179,7 @@
     candado: '<rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1"/>',
     corazon: '<path d="M12 20s-7-4.3-8.9-8.6C1.8 8.3 3.7 5 7 5c1.9 0 3.3 1 4.1 2.2h1.8C13.7 6 15.1 5 17 5c3.3 0 5.2 3.3 3.9 6.4C19 15.7 12 20 12 20z"/>',
   };
-  const nombresTipo = { valecomida:"Vale", carta:"Carta", cancion:"Canción", cupon:"Vale", foto:"Recuerdo", reto:"Reto" };
+  const nombresTipo = { moto:"Sorpresa", valecomida:"Vale", carta:"Carta", cancion:"Canción", cupon:"Vale", foto:"Recuerdo", reto:"Reto" };
 
   document.getElementById("nombre").textContent = CONFIG.nombre;
 
@@ -196,7 +212,7 @@
     b.className = "casilla";
     b.setAttribute("aria-label", "Día " + n);
     const bloq = !desbloqueado(n), visto = abiertos.includes(n) && !bloq;
-    const tipoIcono = info.tipo === "valecomida" ? "cupon" : info.tipo;
+    const tipoIcono = info.tipo === "valecomida" ? "cupon" : info.tipo === "moto" ? "corazon" : info.tipo;
     b.innerHTML = `<div class="giro">
         <div class="puerta"><span class="lazo">${svg(bloq ? ICON.candado : ICON.regalo)}</span><span class="num">${n}</span>${visto ? `<span class="visto">${svg(ICON.corazon)}</span>` : ""}</div>
         <div class="dentro">${svg(ICON[tipoIcono] || ICON.regalo)}<small>${nombresTipo[info.tipo] || "Sorpresa"}</small></div>
@@ -239,6 +255,10 @@
     } else if (d.tipo === "cupon") {
       h += `<div class="cupon">${svg(ICON.cupon)}<div class="texto">${esc(d.texto)}</div>
             <p style="margin:.8rem 0 0;font-size:.85rem;opacity:.7">Enséñame este vale para canjearlo</p></div>`;
+    } else if (d.tipo === "moto") {
+      abrirModal(h + escenaMoto(d) + `<div class="texto">${esc(d.texto)}</div>`);
+      moverMoto(d);
+      return;
     } else if (d.tipo === "valecomida") {
       abrirModal(h + `<div id="valeZona"></div>`);
       pintarVale(d);
@@ -252,6 +272,129 @@
     }
     if (d.tipo === "carta") h += `<div class="firma">— ${esc(CONFIG.firma)}</div>`;
     abrirModal(h);
+  }
+
+  // ---------- Día 5: Spider-Man en su R15 V4 va llegando a la casa de ella ----------
+  let timerMoto = null;
+  const K = 'stroke="#1d1b1f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+  // Spider-Man chibi en moto, mirando a la derecha. Caja ~140x110, punto de apoyo en (70,104)
+  const RIDER = `
+    <g id="rider">
+      <g class="humo"><circle cx="8" cy="84" r="6" fill="#d9d3c8"/></g>
+      <!-- llanta trasera -->
+      <g class="rueda"><circle cx="32" cy="86" r="17" fill="#1d1b1f"/><circle cx="32" cy="86" r="8" fill="#9aa3ad" ${K}/>
+        <path d="M32 78v16M24 86h16" stroke="#1d1b1f" stroke-width="2.5"/></g>
+      <!-- llanta delantera -->
+      <g class="rueda"><circle cx="112" cy="86" r="17" fill="#1d1b1f"/><circle cx="112" cy="86" r="8" fill="#9aa3ad" ${K}/>
+        <path d="M112 78v16M104 86h16" stroke="#1d1b1f" stroke-width="2.5"/></g>
+      <!-- tijera y barras doradas -->
+      <path d="M32 86L56 74" ${K} fill="none"/>
+      <path d="M112 86L100 50" stroke="#1d1b1f" stroke-width="7" stroke-linecap="round"/>
+      <path d="M112 86L100 50" stroke="#e8b73a" stroke-width="3.5" stroke-linecap="round"/>
+      <!-- cola -->
+      <path d="M22 60L50 56L58 70L34 70Z" fill="#1f3fbf" ${K}/>
+      <!-- carenado azul Yamaha -->
+      <path d="M46 70L60 52L92 46L104 44L122 60L116 72L96 80L64 80Z" fill="#1f3fbf" ${K}/>
+      <path d="M70 76L94 56L110 58" fill="none" stroke="#fff" stroke-width="3"/>
+      <path d="M100 66L116 64" stroke="#e8b73a" stroke-width="3" stroke-linecap="round"/>
+      <!-- faros -->
+      <path d="M114 52L124 58L118 61Z" fill="#fff" ${K} stroke-width="2"/>
+      <!-- parabrisas -->
+      <path d="M96 46L104 32L112 40L104 44Z" fill="#bfe3f5" ${K} stroke-width="2.5"/>
+      <!-- pierna -->
+      <path d="M62 52Q74 60 74 74L68 82" fill="none" stroke="#1d1b1f" stroke-width="12" stroke-linecap="round"/>
+      <path d="M62 52Q74 60 74 74L68 82" fill="none" stroke="#2a5bd7" stroke-width="7" stroke-linecap="round"/>
+      <path d="M66 82h8" stroke="#1d1b1f" stroke-width="6" stroke-linecap="round"/>
+      <path d="M67 82h6" stroke="#d6293b" stroke-width="3" stroke-linecap="round"/>
+      <!-- cuerpo -->
+      <path d="M52 52Q58 34 76 36Q86 40 84 52Q70 58 52 52Z" fill="#d6293b" ${K}/>
+      <path d="M54 50Q62 44 70 52" fill="none" stroke="#2a5bd7" stroke-width="5"/>
+      <!-- brazo al manubrio -->
+      <path d="M76 42Q92 42 102 46" fill="none" stroke="#1d1b1f" stroke-width="11" stroke-linecap="round"/>
+      <path d="M76 42Q92 42 102 46" fill="none" stroke="#d6293b" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="102" cy="46" r="4.5" fill="#d6293b" ${K} stroke-width="2.5"/>
+      <!-- cabeza grande -->
+      <g transform="translate(82 20)">
+        <circle r="22" fill="#d6293b" ${K}/>
+        <g fill="none" stroke="#1d1b1f" stroke-width="1.4" opacity=".75">
+          <path d="M0-22V22M-22 0H22M-15.5-15.5L15.5 15.5M15.5-15.5L-15.5 15.5"/>
+          <circle r="7"/><circle r="14"/>
+        </g>
+        <path d="M1 -3Q7 -12 15 -6Q14 4 4 3Z" fill="#fff" ${K} stroke-width="3"/>
+        <path d="M-1 -3Q-7 -12 -15 -6Q-14 4 -4 3Z" fill="#fff" ${K} stroke-width="3" transform="translate(1 0)"/>
+      </g>
+    </g>`;
+
+  function escenaMoto(d) {
+    return `<div class="viaje" id="viaje">
+      <svg viewBox="0 0 360 230" aria-label="Spider-Man en moto camino a tu casa">
+        <!-- nubes -->
+        <g fill="#fff" ${K} stroke-width="2.5">
+          <path d="M40 40q0-12 14-12q4-10 16-6q12-2 14 8q10 0 10 10z"/>
+          <path d="M210 30q0-10 12-10q4-8 14-5q10-1 12 7q8 0 8 8z"/>
+        </g>
+        <!-- arbolitos -->
+        <g ${K} stroke-width="2.5">
+          <path d="M70 176v14" /><circle cx="70" cy="166" r="12" fill="#5fb37a"/>
+          <path d="M196 96v12"/><circle cx="196" cy="88" r="10" fill="#5fb37a"/>
+          <path d="M250 196v12"/><circle cx="250" cy="186" r="12" fill="#5fb37a"/>
+          <path d="M120 86v10"/><circle cx="120" cy="78" r="9" fill="#5fb37a"/>
+        </g>
+        <!-- camino -->
+        <path id="camino" d="M18 200C90 206 60 130 140 128S210 186 268 150S292 92 318 92" fill="none" stroke="#1d1b1f" stroke-width="26" stroke-linecap="round"/>
+        <path d="M18 200C90 206 60 130 140 128S210 186 268 150S292 92 318 92" fill="none" stroke="#8a8f99" stroke-width="20" stroke-linecap="round"/>
+        <path d="M18 200C90 206 60 130 140 128S210 186 268 150S292 92 318 92" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="8 8"/>
+        <!-- salida -->
+        <g ${K} stroke-width="2.5"><path d="M14 186V156" /><path d="M14 156h18v10H14" fill="#fff"/></g>
+        <text x="8" y="222" font-family="Amatic SC" font-weight="700" font-size="15" fill="#1d1b1f">12:00 a. m.</text>
+        <!-- casa de ella -->
+        <g ${K} stroke-width="3">
+          <rect x="304" y="62" width="44" height="34" fill="#fff"/>
+          <path d="M298 64L326 38L354 64Z" fill="#f7a8c4"/>
+          <rect x="320" y="74" width="12" height="22" fill="#d6293b"/>
+          <rect x="308" y="70" width="9" height="9" fill="#bfe3f5" stroke-width="2"/>
+          <rect x="336" y="70" width="9" height="9" fill="#bfe3f5" stroke-width="2"/>
+        </g>
+        <path id="corazonCasa" d="M326 30s-9-5.5-11.5-11c-1.6-4 .9-8.2 5-8.2 2.5 0 4.2 1.3 5.3 2.8h2.4c1.1-1.5 2.8-2.8 5.3-2.8 4.2 0 6.7 4.2 5 8.2C335 24.5 326 30 326 30z" fill="#d6293b" stroke="#1d1b1f" stroke-width="2.5"/>
+        <text x="258" y="44" font-family="Amatic SC" font-weight="700" font-size="15" fill="#1d1b1f">7:10 a. m.</text>
+        <g id="riderPos">${RIDER}</g>
+      </svg>
+      <div class="barra"><i id="barraMoto"></i></div>
+      <div class="estado" id="estadoMoto"></div>
+      <div class="falta" id="faltaMoto"></div>
+    </div>`;
+  }
+
+  function moverMoto(d) {
+    const [hs, ms] = (d.salida || "00:00").split(":").map(Number);
+    const [hl, ml] = (d.llegada || "07:10").split(":").map(Number);
+    const inicio = new Date(CONFIG.anio, 11, d.dia, hs, ms), fin = new Date(CONFIG.anio, 11, d.dia, hl, ml);
+    const camino = document.getElementById("camino"), pos = document.getElementById("riderPos");
+    if (!camino) return;
+    const largo = camino.getTotalLength(), fin0 = largo - 34;
+    const frases = d.enCamino || ["Ya salí, mi amor"];
+    function paso() {
+      const ahora = new Date();
+      const p = Math.min(1, Math.max(0, (ahora - inicio) / (fin - inicio)));
+      const L = Math.max(4, p * fin0);
+      const a = camino.getPointAtLength(L), b = camino.getPointAtLength(Math.min(largo, L + 4));
+      let ang = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+      ang = Math.max(-22, Math.min(22, ang));
+      pos.setAttribute("transform", `translate(${a.x} ${a.y + 6}) rotate(${ang}) scale(.58) translate(-70 -104)`);
+      document.getElementById("barraMoto").style.width = (p * 100).toFixed(1) + "%";
+      const viaje = document.getElementById("viaje");
+      if (p >= 1) {
+        viaje.classList.add("llegado");
+        document.getElementById("estadoMoto").textContent = d.alLlegar || "¡Ya llegué!";
+        document.getElementById("faltaMoto").textContent = "";
+        return;
+      }
+      const s = Math.ceil((fin - ahora) / 60000), h = Math.floor(s / 60), m = s % 60;
+      document.getElementById("estadoMoto").textContent = frases[Math.min(frases.length - 1, Math.floor(p * frases.length))];
+      document.getElementById("faltaMoto").textContent = "Llego en " + (h ? h + " h " : "") + m + " min · " + Math.round(p * 100) + "% del camino";
+      timerMoto = setTimeout(paso, 15000);
+    }
+    paso();
   }
 
   // ---------- Vale por una comida: ella escribe el lugar, queda guardado en su celular ----------
@@ -374,6 +517,7 @@
   const velo = document.getElementById("velo"), carta = document.getElementById("carta");
   function abrirModal(html) { carta.innerHTML = html; velo.classList.add("ver"); carta.querySelector(".cerrar").focus(); }
   function cerrar() {
+    clearTimeout(timerMoto);
     velo.classList.remove("ver"); carta.innerHTML = "";
     if (volteada) { volteada.classList.remove("volteada"); volteada = null; }
   }

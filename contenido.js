@@ -45,8 +45,11 @@ const DIAS = [
     imagen: "fotos/dia4-vale.webp", premio: "Una comida donde tú quieras",
     texto: "Tú eliges el lugar y yo invito. Es de un solo uso, así que escoge bien 😌" },
 
-  { dia: 5, tipo: "foto", titulo: "Uno de mis recuerdos favoritos",
-    imagen: "fotos/dia5.jpg", texto: "Cada vez que veo esta foto sonrío como tonto." },
+  { dia: 5, tipo: "moto", titulo: "Voy en camino",
+    salida: "00:00", llegada: "07:10",   // la moto llega a tu casa exactamente a esta hora
+    enCamino: ["Ya salí, mi amor", "Voy en camino...", "Voy en camino...", "Ya casi llego", "¡Estoy muy cerca!"],
+    alLlegar: "¡Ya llegué! Sal a la puerta, mi niña",
+    texto: "Hoy tu regalo no está aquí... va en camino. Mira cómo me voy acercando a tu casa, y cuando llegue, sal a la puerta 🤍" },
 
   { dia: 6, tipo: "carta", titulo: "Cosas que amo de ti (parte 1)",
     texto: "• Tu risa, sobre todo cuando no puedes parar.\n• Cómo me miras cuando crees que no me doy cuenta.\n• Que siempre sabes qué decir.\n• Tus abrazos, que arreglan cualquier día malo." },
