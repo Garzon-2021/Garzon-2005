@@ -52,7 +52,7 @@ const DIAS = [
     texto: "Hoy tu regalo no está aquí... va en camino.\n\nTienes que esperar un poco porque no te voy a llevar a trabajar, ya no es mi culpa jsjsjs 😜\n\nMira cómo me voy acercando a tu casa, y cuando llegue, sal a la puerta 🤍" },
 
   { dia: 6, tipo: "carta", titulo: "Cosas que amo de ti (parte 1)",
-    texto: "• Tu risa, sobre todo cuando no puedes parar.\n• Cómo me miras cuando crees que no me doy cuenta.\n• Que siempre sabes qué decir.\n• Tus abrazos, que arreglan cualquier día malo." },
+    texto: "• Tu risa, sobre todo cuando no puedes parar.\n• La forma en que te expresas.\n• Cuando me cuentas las cosas que te pasan.\n• Me encanta cuando eres feliz.\n• Que siempre sabes qué decir.\n• Tus abrazos, que arreglan cualquier día malo." },
 
   { dia: 7, tipo: "cancion", titulo: "Perfect", artista: "Ed Sheeran",
     mensaje: "Bailemos esta algún día en la sala, sin música de fondo más que nosotros.", enlace: yt("Ed Sheeran Perfect") },
