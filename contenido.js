@@ -46,7 +46,7 @@ const DIAS = [
     texto: "Tú eliges el lugar y yo invito. Es de un solo uso, así que escoge bien 😌" },
 
   { dia: 5, tipo: "moto", titulo: "Voy en camino",
-    salida: "00:00", llegada: "19:15",   // la moto llega a tu casa exactamente a esta hora
+    salida: "00:00", llegada: "20:00",   // la moto llega a tu casa exactamente a esta hora
     enCamino: ["Ya salí, mi amor", "Voy en camino...", "Voy en camino...", "Ya casi llego", "¡Estoy muy cerca!"],
     alLlegar: "¡Ya llegué! Sal a la puerta, mi niña",
     texto: "Hoy tu regalo no está aquí... va en camino.\n\nTienes que esperar un poco porque no te voy a llevar a trabajar, ya no es mi culpa jsjsjs 😜\n\nMira cómo me voy acercando a tu casa, y cuando llegue, sal a la puerta 🤍" },
