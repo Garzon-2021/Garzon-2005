@@ -59,7 +59,8 @@ const DIAS = [
 
   { dia: 8, tipo: "valecomida", titulo: "Vale por un libro", clave: "libro",
     imagen: "fotos/dia8-vale-libro.webp", premio: "Un libro, el que tú quieras",
-    texto: "Tú escoges el libro y yo te lo regalo. Es de un solo uso, así que piénsalo bien 📚",
+    validez: "Válido después del 25 de diciembre",
+    texto: "Tú escoges el libro y yo te lo regalo. Es válido después del 25 de diciembre y es de un solo uso, así que piénsalo bien 📚",
     pregunta: "¿Qué libro quieres?", pista: "Escribe el nombre del libro (y el autor si lo sabes)…",
     botonElegir: "Elegir este libro", marca: "📖", emoji: "📚",
     textoElegido: "Buena elección, mi vida. Mándamelo y te lo consigo 🤍",
