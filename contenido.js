@@ -57,8 +57,13 @@ const DIAS = [
   { dia: 7, tipo: "cancion", titulo: "San Lucas", artista: "Kevin Kaarl",
     mensaje: "Algún día solo seremos los dos", spotify: "3aZxnqYFM8UI2jLgUD3B2a" },
 
-  { dia: 8, tipo: "cupon", titulo: "Vale por una cita sorpresa",
-    texto: "Yo planeo todo. Tú solo te pones bonita (aunque ya lo eres). ✨" },
+  { dia: 8, tipo: "valecomida", titulo: "Vale por un libro", clave: "libro",
+    imagen: "fotos/dia8-vale-libro.webp", premio: "Un libro, el que tú quieras",
+    texto: "Tú escoges el libro y yo te lo regalo. Es de un solo uso, así que piénsalo bien 📚",
+    pregunta: "¿Qué libro quieres?", pista: "Escribe el nombre del libro (y el autor si lo sabes)…",
+    botonElegir: "Elegir este libro", marca: "📖", emoji: "📚",
+    textoElegido: "Buena elección, mi vida. Mándamelo y te lo consigo 🤍",
+    textoUsado: "Este vale ya lo usamos. ¡Que disfrutes tu libro! 🤍" },
 
   { dia: 9, tipo: "reto", titulo: "Reto del día",
     texto: "Hoy tienes que mandarme una selfie haciendo la cara más fea que puedas. Sin excusas 😂" },

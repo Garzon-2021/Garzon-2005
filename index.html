@@ -400,32 +400,35 @@
   }
 
   // ---------- Vale por una comida: ella escribe el lugar, queda guardado en su celular ----------
-  const CLAVE_VALE = "adviento-vale-comida-" + CONFIG.anio;
-  const leerVale = () => { try { return JSON.parse(localStorage.getItem(CLAVE_VALE)) || {}; } catch (e) { return {}; } };
-  const guardarVale = v => { try { localStorage.setItem(CLAVE_VALE, JSON.stringify(v)); } catch (e) {} };
+  // Sirve para cualquier vale (día 4 comida, día 8 libro...). Cada uno se guarda aparte en su celular.
+  const claveVale = d => "adviento-vale-" + (d.clave || "comida") + "-" + CONFIG.anio;
+  const leerVale = d => { try { return JSON.parse(localStorage.getItem(claveVale(d))) || {}; } catch (e) { return {}; } };
+  const guardarVale = (d, v) => { try { localStorage.setItem(claveVale(d), JSON.stringify(v)); } catch (e) {} };
+  const marca = d => d.marca || "📍";
+  const msgVale = (d, v) => `Mi vale del día ${d.dia} 🎟️: ${d.premio.toLowerCase()}. Elijo: ${v.lugar} ${d.emoji || "🍽️"}`;
 
   function pintarVale(d) {
     const zona = document.getElementById("valeZona");
     if (!zona) return;
-    const v = leerVale();
+    const v = leerVale(d);
     const sello = v.usado ? "Ya usado ✓" : "Válido 1 vez";
     let h = `<div class="vale${v.usado ? " usado" : ""}">
-        <img src="${esc(d.imagen)}" alt="Vale por una comida">
+        <img src="${esc(d.imagen)}" alt="${esc(d.titulo)}">
         <div class="escrito"><span class="premio">${esc(d.premio)}</span>
-          ${v.lugar ? `<span class="lugar">📍 ${esc(v.lugar)}</span>` : ""}</div>
+          ${v.lugar ? `<span class="lugar">${marca(d)} ${esc(v.lugar)}</span>` : ""}</div>
         <span class="sello">${sello}</span>
       </div>`;
     if (!v.lugar) {
       h += `<div class="texto">${esc(d.texto)}</div>
         <div class="formvale">
-          <label for="lugarVale">¿A dónde quieres ir a comer?</label>
-          <textarea id="lugarVale" maxlength="70" placeholder="Escribe el lugar o lo que se te antoje…"></textarea>
-          <div class="acciones"><button id="elegirVale" type="button">Elegir este lugar</button></div>
+          <label for="lugarVale">${esc(d.pregunta || "¿A dónde quieres ir a comer?")}</label>
+          <textarea id="lugarVale" maxlength="70" placeholder="${esc(d.pista || "Escribe el lugar o lo que se te antoje…")}"></textarea>
+          <div class="acciones"><button id="elegirVale" type="button">${esc(d.botonElegir || "Elegir este lugar")}</button></div>
           <p class="nota">Ojo: cuando lo elijas ya no se puede cambiar.</p>
         </div>`;
     } else {
-      const msg = `Mi vale del día 4 🎟️: ${d.premio.toLowerCase()}. Elijo: ${v.lugar} 🍽️`;
-      h += `<div class="texto">${v.usado ? "Este vale ya lo usamos. ¡Gracias por la comida juntos! 🤍" : "Elige el lugar, no importa cuál sea, solo dime fecha y vamos mi vida"}</div>
+      const msg = msgVale(d, v);
+      h += `<div class="texto">${esc(v.usado ? (d.textoUsado || "Este vale ya lo usamos. ¡Gracias por la comida juntos! 🤍") : (d.textoElegido || "Elige el lugar, no importa cuál sea, solo dime fecha y vamos mi vida"))}</div>
         <div class="acciones">
           <button id="guardarImg" type="button">Guardar el vale en mi celular</button>
           <button id="enviarImg" class="wa" type="button" hidden>Mandárselo con la foto del vale</button>
@@ -439,21 +442,21 @@
     if (elegir) elegir.addEventListener("click", () => {
       const t = document.getElementById("lugarVale").value.trim();
       if (!t) { document.getElementById("lugarVale").focus(); return; }
-      guardarVale({ lugar: t, fecha: new Date().toISOString() });
+      guardarVale(d, { lugar: t, fecha: new Date().toISOString() });
       pintarVale(d);
     });
     const usar = document.getElementById("usarVale");
     if (usar) usar.addEventListener("click", () => {
       if (!usar.dataset.ok) { usar.dataset.ok = "1"; usar.textContent = "¿Segura? Toca otra vez"; return; }
-      const v2 = leerVale(); v2.usado = new Date().toISOString(); guardarVale(v2); pintarVale(d);
+      const v2 = leerVale(d); v2.usado = new Date().toISOString(); guardarVale(d, v2); pintarVale(d);
     });
     const g = document.getElementById("guardarImg");
-    if (g) g.addEventListener("click", () => guardarImagenVale(d, leerVale(), g));
+    if (g) g.addEventListener("click", () => guardarImagenVale(d, leerVale(d), g));
     // Compartir la imagen + texto (el menú del celular deja escoger WhatsApp y su chat).
     // La imagen se prepara antes para que el toque abra el menú al instante (Safari lo exige).
     const env = document.getElementById("enviarImg");
     if (env && v.lugar) {
-      const msg = `Mi vale del día 4 🎟️: ${d.premio.toLowerCase()}. Elijo: ${v.lugar} 🍽️`;
+      const msg = msgVale(d, v);
       crearImagenVale(d, v).then(file => {
         if (!(navigator.canShare && navigator.canShare({ files: [file] }))) return;
         env.hidden = false;
@@ -484,7 +487,7 @@
       const t1 = W * .066; for (const l of lineas(d.premio, t1)) { x.font = `700 ${t1}px "Amatic SC"`; x.fillText(l, izq, y); y += t1 * 1.02; }
       y += W * .02;
       x.fillStyle = "#a3213f";
-      const t2 = W * .058; for (const l of lineas("📍 " + v.lugar, t2)) { x.font = `700 ${t2}px "Amatic SC"`; x.fillText(l, izq, y); y += t2 * 1.02; }
+      const t2 = W * .058; for (const l of lineas(marca(d) + " " + v.lugar, t2)) { x.font = `700 ${t2}px "Amatic SC"`; x.fillText(l, izq, y); y += t2 * 1.02; }
       x.save(); x.translate(W * .835, H * .13); x.rotate(-10 * Math.PI / 180);
       x.font = `700 ${W * .054}px "Amatic SC"`; const s = v.usado ? "Ya usado ✓" : "Válido 1 vez";
       const sw = x.measureText(s).width + W * .04, sh = W * .07;
@@ -492,7 +495,7 @@
       x.strokeRect(-sw / 2, -sh / 2, sw, sh); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(s, 0, 2);
       x.restore();
       const blob = await new Promise(r => c.toBlob(r, "image/png"));
-      return new File([blob], "vale-comida.png", { type: "image/png" });
+      return new File([blob], "vale-" + (d.clave || "comida") + ".png", { type: "image/png" });
   }
 
   async function guardarImagenVale(d, v, boton) {
@@ -500,9 +503,9 @@
     try {
       const file = await crearImagenVale(d, v), blob = file;
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file], title: "Vale por una comida" });
+        await navigator.share({ files: [file], title: d.titulo });
       } else {
-        const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "vale-comida.png";
+        const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name;
         document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
       }
     } catch (e) { /* si cancela el menú de compartir no pasa nada */ }
