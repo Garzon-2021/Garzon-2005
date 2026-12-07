@@ -54,8 +54,8 @@ const DIAS = [
   { dia: 6, tipo: "carta", titulo: "Cosas que amo de ti (parte 1)",
     texto: "• Tu risa, sobre todo cuando no puedes parar.\n• La forma en que te expresas.\n• Cuando me cuentas las cosas que te pasan.\n• Me encanta cuando eres feliz.\n• Que siempre sabes qué decir.\n• Tus abrazos, que arreglan cualquier día malo." },
 
-  { dia: 7, tipo: "cancion", titulo: "Perfect", artista: "Ed Sheeran",
-    mensaje: "Bailemos esta algún día en la sala, sin música de fondo más que nosotros.", enlace: yt("Ed Sheeran Perfect") },
+  { dia: 7, tipo: "cancion", titulo: "Amapolas", artista: "Leo Rizzi",
+    mensaje: "Bailemos esta algún día en la sala, sin música de fondo más que nosotros.", spotify: "0z5yLgBmAtaylDYrgwzlpH" },
 
   { dia: 8, tipo: "cupon", titulo: "Vale por una cita sorpresa",
     texto: "Yo planeo todo. Tú solo te pones bonita (aunque ya lo eres). ✨" },
