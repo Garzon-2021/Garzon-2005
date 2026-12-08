@@ -251,7 +251,11 @@
     if (d.tipo === "cancion") {
       if (d.artista) h += `<p class="artista">🎵 ${esc(d.artista)}</p>`;
       if (d.mensaje) h += `<div class="texto">${esc(d.mensaje)}</div>`;
-      if (d.spotify) h += `<iframe src="https://open.spotify.com/embed/track/${encodeURIComponent(d.spotify)}" height="152" allow="encrypted-media" loading="lazy"></iframe>`;
+      if (d.spotify) {
+        const id = encodeURIComponent(d.spotify);
+        h += `<iframe src="https://open.spotify.com/embed/track/${id}?utm_source=generator" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="Spotify: ${esc(d.titulo)}"></iframe>`;
+        h += `<a class="boton" href="https://open.spotify.com/track/${id}" target="_blank" rel="noopener">▶ Abrir en Spotify</a>`;
+      }
       if (d.enlace) h += `<a class="boton" href="${esc(d.enlace)}" target="_blank" rel="noopener">▶ Escuchar</a>`;
     } else if (d.tipo === "cupon") {
       h += `<div class="cupon">${svg(ICON.cupon)}<div class="texto">${esc(d.texto)}</div>
