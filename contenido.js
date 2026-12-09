@@ -71,11 +71,11 @@ const DIAS = [
     texto: "Recuerdo tanto este día, fue muy bonito, casi lloro con el regalo que me diste\nGracias por ser tan especial conmigo mi vida" },
 
   { dia: 10, tipo: "valecomida", titulo: "Vale por un postre", clave: "postre",
-    imagen: "fotos/dia10-vale-postre.webp", premio: "Un postre, el que tú quieras",
-    texto: "Tú escoges el postre y yo te lo invito. Es de un solo uso, así que elige el que más se te antoje 🍰",
-    pregunta: "¿Qué postre quieres?", pista: "Escribe el postre que se te antoje (y de dónde, si quieres)…",
-    botonElegir: "Elegir este postre", marca: "🍰", emoji: "🍰",
-    textoElegido: "Qué rico, mi vida. Mándamelo y vamos por tu postre 🤍",
+    imagen: "fotos/dia10-vale-postre.webp", premio: "Un postre donde tú quieras",
+    texto: "Tú eliges el postre y el lugar, y yo invito. Es de un solo uso, así que escoge bien 🍰",
+    pregunta: "¿Qué postre quieres y dónde?", pista: "Escribe el lugar y el postre que se te antoje…",
+    botonElegir: "Elegir este postre", marca: "📍", emoji: "🍰",
+    textoElegido: "Qué rico, mi vida. Solo dime la fecha y vamos por tu postre 🤍",
     textoUsado: "Este vale ya lo usamos. ¡Espero que tu postre haya estado delicioso! 🤍" },
 
   { dia: 11, tipo: "cancion", titulo: "Bonito", artista: "Jarabe de Palo",
