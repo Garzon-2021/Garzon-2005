@@ -70,8 +70,13 @@ const DIAS = [
     imagen: "fotos/dia9.jpg",
     texto: "Recuerdo tanto este día, fue muy bonito, casi lloro con el regalo que me diste\nGracias por ser tan especial conmigo mi vida" },
 
-  { dia: 10, tipo: "carta", titulo: "El día que te conocí",
-    texto: "Todavía me acuerdo de ese día... [escribe aquí cómo se conocieron y qué pensaste la primera vez que la viste]." },
+  { dia: 10, tipo: "valecomida", titulo: "Vale por un postre", clave: "postre",
+    imagen: "fotos/dia10-vale-postre.webp", premio: "Un postre, el que tú quieras",
+    texto: "Tú escoges el postre y yo te lo invito. Es de un solo uso, así que elige el que más se te antoje 🍰",
+    pregunta: "¿Qué postre quieres?", pista: "Escribe el postre que se te antoje (y de dónde, si quieres)…",
+    botonElegir: "Elegir este postre", marca: "🍰", emoji: "🍰",
+    textoElegido: "Qué rico, mi vida. Mándamelo y vamos por tu postre 🤍",
+    textoUsado: "Este vale ya lo usamos. ¡Espero que tu postre haya estado delicioso! 🤍" },
 
   { dia: 11, tipo: "cancion", titulo: "Bonito", artista: "Jarabe de Palo",
     mensaje: "Así se siente todo cuando estoy contigo: bonito.", enlace: yt("Jarabe de Palo Bonito") },
