@@ -66,8 +66,9 @@ const DIAS = [
     textoElegido: "Buena elección, mi vida. Mándamelo y te lo consigo 🤍",
     textoUsado: "Este vale ya lo usamos. ¡Que disfrutes tu libro! 🤍" },
 
-  { dia: 9, tipo: "reto", titulo: "Reto del día",
-    texto: "Hoy tienes que mandarme una selfie haciendo la cara más fea que puedas. Sin excusas 😂" },
+  { dia: 9, tipo: "foto", titulo: "Un día muy bonito",
+    imagen: "fotos/dia9.jpg",
+    texto: "recuerdo tanto este día, fue muy bonito, casi lloro con el regalo que me diste ese día\nGracias por ser tan especial conmigo mi vida" },
 
   { dia: 10, tipo: "carta", titulo: "El día que te conocí",
     texto: "Todavía me acuerdo de ese día... [escribe aquí cómo se conocieron y qué pensaste la primera vez que la viste]." },
