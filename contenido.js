@@ -78,8 +78,8 @@ const DIAS = [
     textoElegido: "Qué rico, mi vida. Solo dime la fecha y vamos por tu postre 🤍",
     textoUsado: "Este vale ya lo usamos. ¡Espero que tu postre haya estado delicioso! 🤍" },
 
-  { dia: 11, tipo: "cancion", titulo: "Bonito", artista: "Jarabe de Palo",
-    mensaje: "Así se siente todo cuando estoy contigo: bonito.", enlace: yt("Jarabe de Palo Bonito") },
+  { dia: 11, tipo: "carta", titulo: "Cosas que amo de ti (parte 2)",
+    texto: "¿En serio creías que podía hacer una lista de las cosas que me gustan de ti? La verdad es que no tengo un ranking, ni siquiera un top: me encanta todo de ti. Tu forma de ser, la forma en que me miras… todo de ti me gusta.\n\nSé que no eres perfecta ni pretendes serlo, y tampoco me gustaría que lo fueras, porque sería aburrido. Pero sí eres todo lo que busco, lo que me complementa, lo que me llena. Eres lo mejor que me ha pasado en la vida. No sé cómo hacerte entender que eres lo mejor de mí, y que gracias a ti soy quien soy hoy en día.\n\nEres todo lo bueno que me pudo haber pasado, la persona más brillante y maravillosa que pude conocer, lo mejor de la vida. Te amo, te amo mucho, como no te imaginas.\n\nBesitos y abrazos, mi vida. Espero que te esté gustando este calendario jsjsjs, lo hice con mucho amor." },
 
   { dia: 12, tipo: "cupon", titulo: "Vale por un masaje",
     texto: "20 minutos de masaje, con musiquita relajante incluida 💆‍♀️" },
