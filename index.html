@@ -129,6 +129,19 @@
   .acciones .sec{background:#fff;color:var(--door);box-shadow:inset 0 0 0 2px var(--door)}
   .acciones .wa{background:#1f8a4c}
   .nota{font-size:.85rem;opacity:.7;margin:.6rem 0 0}
+  /* Lista de planes (día 12) */
+  .lista{list-style:none;margin:12px 0 0;padding:0;counter-reset:plan}
+  .lista li{display:flex;align-items:center;gap:8px;margin-bottom:8px;counter-increment:plan}
+  .lista li::before{content:counter(plan);flex:0 0 26px;height:26px;border-radius:50%;background:var(--door);color:#fff;
+        font-weight:600;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+  .lista input[type=text]{flex:1;min-width:0;border:2px solid rgba(163,33,63,.3);border-radius:10px;padding:8px 10px;
+        font:inherit;font-size:1rem;color:var(--ink);background:#fff}
+  .lista input[type=text]:focus{outline:none;border-color:var(--door)}
+  .lista .quitar{border:0;background:none;color:var(--door);font-size:1.3rem;cursor:pointer;padding:0 4px;opacity:.7}
+  .lista .hecho{width:22px;height:22px;accent-color:var(--door);flex:0 0 22px}
+  .lista li.ok input[type=text]{text-decoration:line-through;opacity:.55}
+  .agregar{border:2px dashed rgba(163,33,63,.45);background:none;color:var(--door);border-radius:10px;width:100%;
+        padding:9px;font:inherit;font-weight:600;cursor:pointer;margin-top:2px}
   footer{position:relative;z-index:1;text-align:center;padding:0 16px 30px;opacity:.7;font-size:.9rem}
 </style>
 </head>
@@ -178,9 +191,10 @@
     reto: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>',
     regalo: '<rect x="3.5" y="9" width="17" height="4" rx="1"/><path d="M5 13v7.5h14V13M12 9v11.5"/><path d="M12 9c-1.5 0-4.5-.5-4.5-2.7C7.5 4.8 9 4 10 4.6 11.3 5.3 12 9 12 9zm0 0c1.5 0 4.5-.5 4.5-2.7C16.5 4.8 15 4 14 4.6 12.7 5.3 12 9 12 9z"/>',
     candado: '<rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1"/>',
+    lista: '<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5V2.5h6v1"/><path d="M8.5 9l1 1 2-2M8.5 14l1 1 2-2M13.5 9.5h2.5M13.5 14.5h2.5"/>',
     corazon: '<path d="M12 20s-7-4.3-8.9-8.6C1.8 8.3 3.7 5 7 5c1.9 0 3.3 1 4.1 2.2h1.8C13.7 6 15.1 5 17 5c3.3 0 5.2 3.3 3.9 6.4C19 15.7 12 20 12 20z"/>',
   };
-  const nombresTipo = { moto:"Sorpresa", valecomida:"Vale", carta:"Carta", cancion:"Canción", cupon:"Vale", foto:"Recuerdo", reto:"Reto" };
+  const nombresTipo = { moto:"Sorpresa", valecomida:"Vale", lista:"Plan", carta:"Carta", cancion:"Canción", cupon:"Vale", foto:"Recuerdo", reto:"Reto" };
 
   document.getElementById("nombre").textContent = CONFIG.nombre;
 
@@ -267,6 +281,10 @@
     } else if (d.tipo === "valecomida") {
       abrirModal(h + `<div id="valeZona"></div>`);
       pintarVale(d);
+      return;
+    } else if (d.tipo === "lista") {
+      abrirModal(h + `<div class="texto">${esc(d.texto)}</div><div id="listaZona"></div>`);
+      pintarLista(d);
       return;
     } else if (d.tipo === "foto") {
       if (d.imagen) h += `<img src="${esc(d.imagen)}" alt="" onerror="this.remove()">`;
@@ -519,6 +537,148 @@
       }
     } catch (e) { /* si cancela el menú de compartir no pasa nada */ }
     boton.textContent = txt;
+  }
+
+  // ---------- Día 12: lista de cosas que sí o sí vamos a hacer el otro año ----------
+  // Se guarda sola en su celular mientras escribe. Puede mandarla por WhatsApp o guardarla como imagen.
+  const claveLista = d => "adviento-lista-" + (d.clave || d.dia) + "-" + CONFIG.anio;
+  const leerLista = d => { try { return JSON.parse(localStorage.getItem(claveLista(d))) || []; } catch (e) { return []; } };
+  const guardarLista = (d, l) => { try { localStorage.setItem(claveLista(d), JSON.stringify(l)); } catch (e) {} };
+  const itemsLlenos = d => leerLista(d).filter(i => i.t && i.t.trim());
+  const msgLista = d => `Mi lista para 2027 contigo 📝🤍 (sí o sí):\n` +
+    itemsLlenos(d).map((i, k) => `${k + 1}. ${i.t.trim()}${i.ok ? " ✓" : ""}`).join("\n");
+
+  function pintarLista(d) {
+    const zona = document.getElementById("listaZona");
+    if (!zona) return;
+    let l = leerLista(d);
+    if (!l.length) l = [{ t: "" }, { t: "" }, { t: "" }];
+    zona.innerHTML = `<ol class="lista" id="listaPlanes"></ol>
+      <button class="agregar" id="agregarPlan" type="button">+ Agregar otro plan</button>
+      <div class="texto" style="margin-top:12px">${esc(d.textoListo || "")}</div>
+      <div class="acciones">
+        <button id="guardarLista" type="button">Guardar la lista en mi celular</button>
+        <button id="enviarLista" class="wa" type="button">Mandársela por WhatsApp</button>
+      </div>
+      <p class="nota">Se guarda sola mientras escribes. Puedes volver cuando quieras para agregar más.</p>`;
+    const ol = document.getElementById("listaPlanes");
+    const guardarDOM = () => {
+      l = [...ol.children].map(li => ({ t: li.querySelector("input[type=text]").value, ok: li.querySelector(".hecho").checked }));
+      guardarLista(d, l);
+      clearTimeout(tPrep); tPrep = setTimeout(preparar, 350);
+    };
+    // La imagen se prepara antes para que al tocar el botón se abra el menú al instante (Safari lo exige)
+    let archivo = null, tPrep = null;
+    const preparar = () => { archivo = null; if (itemsLlenos(d).length) crearImagenLista(d).then(f => archivo = f).catch(() => {}); };
+    const obtener = async () => archivo || await crearImagenLista(d);
+    const fila = (it, foco) => {
+      const li = document.createElement("li");
+      if (it.ok) li.className = "ok";
+      li.innerHTML = `<input type="text" maxlength="90" placeholder="${esc(d.pista || "Escribe un plan…")}">
+        <input type="checkbox" class="hecho" title="Ya lo hicimos" aria-label="Ya lo hicimos">
+        <button class="quitar" type="button" aria-label="Quitar">×</button>`;
+      const inp = li.querySelector("input[type=text]"), chk = li.querySelector(".hecho");
+      inp.value = it.t || ""; chk.checked = !!it.ok;
+      inp.addEventListener("input", guardarDOM);
+      inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); fila({ t: "" }, true); guardarDOM(); } });
+      chk.addEventListener("change", () => { li.classList.toggle("ok", chk.checked); guardarDOM(); });
+      li.querySelector(".quitar").addEventListener("click", () => { li.remove(); if (!ol.children.length) fila({ t: "" }, true); guardarDOM(); });
+      ol.appendChild(li);
+      if (foco) inp.focus();
+    };
+    l.forEach(it => fila(it));
+    preparar();
+    document.getElementById("agregarPlan").addEventListener("click", () => { fila({ t: "" }, true); guardarDOM(); });
+    const vacia = b => {
+      if (itemsLlenos(d).length) return false;
+      const t = b.textContent; b.textContent = "Escribe al menos un plan 🙈"; setTimeout(() => b.textContent = t, 1800);
+      ol.querySelector("input[type=text]").focus(); return true;
+    };
+    const g = document.getElementById("guardarLista");
+    g.addEventListener("click", async () => {
+      if (vacia(g)) return;
+      const t = g.textContent; g.textContent = "Preparando…";
+      try {
+        const file = await obtener();
+        if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file], title: d.titulo });
+        else { const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = file.name;
+               document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+      } catch (e) {}
+      g.textContent = t;
+    });
+    const env = document.getElementById("enviarLista");
+    env.addEventListener("click", async () => {
+      if (vacia(env)) return;
+      const msg = msgLista(d);
+      // En el celular intenta mandar la imagen con el texto; si no se puede, abre WhatsApp con el texto
+      try {
+        const file = await obtener();
+        if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: msg }); return; }
+      } catch (e) { if (e && e.name === "AbortError") return; }
+      location.href = `https://wa.me/${CONFIG.whatsapp || ""}?text=${encodeURIComponent(msg)}`;
+    });
+  }
+
+  // Dibuja la lista como una hojita bonita (telaraña de Spider-Man + moñito de Hello Kitty)
+  async function crearImagenLista(d) {
+    await Promise.all([document.fonts.load('700 60px "Dancing Script"'), document.fonts.load('600 30px "Quicksand"')]);
+    const items = itemsLlenos(d), W = 1080, pad = 90, ancho = W - pad * 2 - 70, tam = 40, alto = tam * 1.35;
+    const m = document.createElement("canvas").getContext("2d");
+    const partir = texto => {
+      m.font = `600 ${tam}px Quicksand, sans-serif`;
+      const out = []; let l = "";
+      for (const p of texto.split(" ")) { const t = l ? l + " " + p : p; if (m.measureText(t).width > ancho && l) { out.push(l); l = p; } else l = t; }
+      if (l) out.push(l); return out;
+    };
+    const filas = items.map(i => ({ ...i, lineas: partir(i.t.trim()) }));
+    const H = Math.max(1350, 420 + filas.reduce((s, f) => s + f.lineas.length * alto + 26, 0) + 200);
+    const c = document.createElement("canvas"); c.width = W; c.height = H;
+    const x = c.getContext("2d");
+    // fondo vino + hoja crema
+    x.fillStyle = "#6b1630"; x.fillRect(0, 0, W, H);
+    x.fillStyle = "#fff6ec"; x.beginPath(); x.roundRect(40, 40, W - 80, H - 80, 36); x.fill();
+    x.save(); x.beginPath(); x.roundRect(40, 40, W - 80, H - 80, 36); x.clip();
+    x.strokeStyle = "rgba(163,33,63,.10)"; x.lineWidth = 2;
+    for (let y = 330; y < H - 60; y += alto) { x.beginPath(); x.moveTo(40, y); x.lineTo(W - 40, y); x.stroke(); }
+    // telaraña en la esquina
+    x.strokeStyle = "#1d1b1f"; x.lineWidth = 3; x.globalAlpha = .8;
+    for (let k = 0; k <= 6; k++) { const a = k * Math.PI / 12; x.beginPath(); x.moveTo(40, 40); x.lineTo(40 + 300 * Math.cos(a), 40 + 300 * Math.sin(a)); x.stroke(); }
+    for (const r of [70, 130, 190, 250]) {
+      x.beginPath();
+      for (let k = 0; k <= 6; k++) { const a = k * Math.PI / 12, px = 40 + r * Math.cos(a), py = 40 + r * Math.sin(a);
+        if (!k) x.moveTo(px, py); else { const am = (k - .5) * Math.PI / 12; x.quadraticCurveTo(40 + r * .86 * Math.cos(am), 40 + r * .86 * Math.sin(am), px, py); } }
+      x.stroke();
+    }
+    x.globalAlpha = 1; x.restore();
+    // moñito rojo
+    const bx = W - 170, by = 150;
+    x.fillStyle = "#d6293b"; x.strokeStyle = "#1d1b1f"; x.lineWidth = 6; x.lineJoin = "round";
+    for (const s of [-1, 1]) { x.beginPath(); x.ellipse(bx + s * 48, by, 50, 38, s * -.35, 0, Math.PI * 2); x.fill(); x.stroke(); }
+    x.beginPath(); x.arc(bx, by, 22, 0, Math.PI * 2); x.fill(); x.stroke();
+    x.fillStyle = "rgba(255,255,255,.55)"; x.beginPath(); x.ellipse(bx - 58, by - 12, 12, 7, -.4, 0, Math.PI * 2); x.fill();
+    // título
+    x.textAlign = "center"; x.textBaseline = "alphabetic";
+    x.fillStyle = "#7f1630"; x.font = '700 92px "Dancing Script", cursive'; x.fillText("Nuestra lista", W / 2, 215);
+    x.fillStyle = "#a3213f"; x.font = '600 34px Quicksand, sans-serif'; x.fillText("COSAS QUE SÍ O SÍ HAREMOS EN 2027", W / 2, 275);
+    // planes
+    x.textAlign = "left"; let y = 360;
+    filas.forEach((f, k) => {
+      x.fillStyle = "#a3213f"; x.beginPath(); x.arc(pad + 22, y + 6, 24, 0, Math.PI * 2); x.fill();
+      x.fillStyle = "#fff"; x.font = '700 26px Quicksand, sans-serif'; x.textAlign = "center"; x.textBaseline = "middle";
+      x.fillText(f.ok ? "✓" : String(k + 1), pad + 22, y + 7);
+      x.textAlign = "left"; x.textBaseline = "middle"; x.font = `600 ${tam}px Quicksand, sans-serif`;
+      x.fillStyle = f.ok ? "rgba(58,31,34,.5)" : "#3a1f22";
+      f.lineas.forEach((ln, j) => {
+        const ly = y + 6 + j * alto; x.fillText(ln, pad + 70, ly);
+        if (f.ok) { x.fillRect(pad + 70, ly, x.measureText(ln).width, 3); }
+      });
+      y += f.lineas.length * alto + 26;
+    });
+    // firma
+    x.textAlign = "center"; x.textBaseline = "alphabetic"; x.fillStyle = "#7f1630";
+    x.font = '700 58px "Dancing Script", cursive'; x.fillText("Tú y yo, juntos 🤍", W / 2, H - 120);
+    const blob = await new Promise(r => c.toBlob(r, "image/png"));
+    return new File([blob], "nuestra-lista-2027.png", { type: "image/png" });
   }
 
   function mostrarMensaje(n) {

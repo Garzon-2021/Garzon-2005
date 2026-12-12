@@ -8,6 +8,7 @@
 //    "cupon"   -> un vale canjeable (ej: "Vale por una cena")
 //    "foto"    -> una foto (pon la imagen en la carpeta /fotos)
 //    "reto"    -> un pequeño reto o pregunta
+//    "lista"   -> ella escribe una lista (se guarda en su celular, la manda por WhatsApp o como imagen)
 //
 //  Campos opcionales:
 //    enlace  : cualquier link (YouTube, Spotify, etc.)
@@ -81,8 +82,10 @@ const DIAS = [
   { dia: 11, tipo: "carta", titulo: "Cosas que amo de ti (parte 2)",
     texto: "¿En serio creías que podía hacer una lista de las cosas que me gustan de ti? La verdad es que no tengo un ranking, ni siquiera un top: me encanta todo de ti. Tu forma de ser, la forma en que me miras… todo de ti me gusta.\n\nSé que no eres perfecta ni pretendes serlo, y tampoco me gustaría que lo fueras, porque sería aburrido. Pero sí eres todo lo que busco, lo que me complementa, lo que me llena. Eres lo mejor que me ha pasado en la vida. No sé cómo hacerte entender que eres lo mejor de mí, y que gracias a ti soy quien soy hoy en día.\n\nEres todo lo bueno que me pudo haber pasado, la persona más brillante y maravillosa que pude conocer, lo mejor de la vida. Te amo, te amo mucho, como no te imaginas.\n\nBesitos y abrazos, mi vida. Espero que te esté gustando este calendario jsjsjs, lo hice con mucho amor." },
 
-  { dia: 12, tipo: "cupon", titulo: "Vale por un masaje",
-    texto: "20 minutos de masaje, con musiquita relajante incluida 💆‍♀️" },
+  { dia: 12, tipo: "lista", titulo: "Nuestra lista para 2027", clave: "planes2027",
+    texto: "Hoy te toca a ti: escribe todas las cosas que sí o sí quieres que hagamos juntos el otro año. Lugares, planes, comidas, locuras… lo que sea.\n\nAsí dejamos el plan hecho de una vez, y en 2027 las vamos tachando una por una 🤍",
+    pista: "Ej: ir a la playa juntos",
+    textoListo: "Mándamela y la guardo como nuestro plan para 2027. Cuando cumplamos una, la tachas aquí ✓" },
 
   { dia: 13, tipo: "foto", titulo: "Nosotros",
     imagen: "fotos/dia13.jpg", texto: "Mi lugar favorito en el mundo es a tu lado." },
