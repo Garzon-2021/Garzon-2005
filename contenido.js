@@ -87,8 +87,9 @@ const DIAS = [
     pista: "Ej: ir a la playa juntos",
     textoListo: "Mándamela y la guardo como nuestro plan para 2027. Cuando cumplamos una, la tachas aquí ✓" },
 
-  { dia: 13, tipo: "foto", titulo: "Nosotros",
-    imagen: "fotos/dia13.jpg", texto: "Mi lugar favorito en el mundo es a tu lado." },
+  { dia: 13, tipo: "foto", titulo: "Unos tulipanes para ti", etiqueta: "Flores",
+    imagen: "fotos/dia13-tulipanes.webp",
+    texto: "Hoy solo te puedo dar unas florecitas en imagen, después te doy el ramito completo.\n\nTe amo mucho 🌷" },
 
   { dia: 14, tipo: "carta", titulo: "Cosas que amo de ti (parte 2)",
     texto: "• Lo buena persona que eres con todos.\n• Tus manías raritas (sí, esas).\n• Que me haces querer ser mejor.\n• Que contigo hasta el silencio es cómodo." },

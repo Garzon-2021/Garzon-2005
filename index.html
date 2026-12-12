@@ -260,7 +260,7 @@
 
   function mostrar(d) {
     let h = `<button class="cerrar" aria-label="Cerrar">×</button>
-             <span class="etiqueta">Día ${d.dia} · ${nombresTipo[d.tipo] || "Sorpresa"}</span>
+             <span class="etiqueta">Día ${d.dia} · ${esc(d.etiqueta || nombresTipo[d.tipo] || "Sorpresa")}</span>
              <h2>${esc(d.titulo)}</h2>`;
     if (d.tipo === "cancion") {
       if (d.artista) h += `<p class="artista">🎵 ${esc(d.artista)}</p>`;
