@@ -91,11 +91,16 @@ const DIAS = [
     imagen: "fotos/dia13-tulipanes.webp",
     texto: "Hoy solo te puedo dar unas florecitas en imagen, después te doy el ramito completo.\n\nTe amo mucho 🌷" },
 
-  { dia: 14, tipo: "carta", titulo: "Cosas que amo de ti (parte 2)",
-    texto: "• Lo buena persona que eres con todos.\n• Tus manías raritas (sí, esas).\n• Que me haces querer ser mejor.\n• Que contigo hasta el silencio es cómodo." },
+  { dia: 14, tipo: "valecomida", titulo: "Vale por una noche de película", clave: "pelicula",
+    imagen: "fotos/dia14-vale-pelicula.webp", premio: "Una noche de película",
+    texto: "Hoy eliges tú la película y yo pongo la comida. Tú solo escoge qué vemos y ponte cómoda 🎬🍿",
+    pregunta: "¿Qué película quieres ver?", pista: "Escribe el nombre de la película…",
+    botonElegir: "Elegir esta película", marca: "🎬", emoji: "🍿",
+    textoElegido: "Buena elección, mi vida. Mándamela y yo me encargo de la comida 🤍",
+    textoUsado: "Este vale ya lo usamos. ¡Gracias por la noche de película juntos! 🤍" },
 
-  { dia: 15, tipo: "reto", titulo: "Noche de película",
-    texto: "Hoy eliges tú la peli navideña y yo pongo las palomitas y el chocolate caliente 🎬🍿" },
+  { dia: 15, tipo: "carta", titulo: "Cosas que amo de ti (parte 3)",
+    texto: "• Lo buena persona que eres con todos.\n• Tus manías raritas (sí, esas).\n• Que me haces querer ser mejor.\n• Que contigo hasta el silencio es cómodo." },
 
   { dia: 16, tipo: "cancion", titulo: "Me gustas tú", artista: "Manu Chao",
     mensaje: "Me gusta el invierno, me gusta diciembre... pero me gustas tú.", enlace: yt("Manu Chao Me gustas tu") },
