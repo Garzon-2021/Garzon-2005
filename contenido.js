@@ -100,7 +100,7 @@ const DIAS = [
     textoUsado: "Este vale ya lo usamos. ¡Gracias por la noche de película juntos! 🤍" },
 
   { dia: 15, tipo: "cancion", titulo: "Sparks", artista: "Coldplay",
-    spotify: "7D0RhFcb3CrfPuTJ0obrod" },
+    mensaje: "No importa lo que pase, yo me quedo contigo.", spotify: "7D0RhFcb3CrfPuTJ0obrod" },
 
   { dia: 16, tipo: "cancion", titulo: "Me gustas tú", artista: "Manu Chao",
     mensaje: "Me gusta el invierno, me gusta diciembre... pero me gustas tú.", enlace: yt("Manu Chao Me gustas tu") },
