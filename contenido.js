@@ -99,8 +99,8 @@ const DIAS = [
     textoElegido: "Buena elección, mi vida. Mándamela y yo me encargo de la comida 🤍",
     textoUsado: "Este vale ya lo usamos. ¡Gracias por la noche de película juntos! 🤍" },
 
-  { dia: 15, tipo: "carta", titulo: "Cosas que amo de ti (parte 3)",
-    texto: "• Lo buena persona que eres con todos.\n• Tus manías raritas (sí, esas).\n• Que me haces querer ser mejor.\n• Que contigo hasta el silencio es cómodo." },
+  { dia: 15, tipo: "cancion", titulo: "Si Pudiera", artista: "Manuel Medrano",
+    spotify: "5SqG2MEuRjwhxi1DcRR4V8" },
 
   { dia: 16, tipo: "cancion", titulo: "Me gustas tú", artista: "Manu Chao",
     mensaje: "Me gusta el invierno, me gusta diciembre... pero me gustas tú.", enlace: yt("Manu Chao Me gustas tu") },
