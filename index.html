@@ -161,7 +161,8 @@
   <div class="carta" id="carta"></div>
 </div>
 
-<script src="contenido.js"></script>
+<!-- Carga contenido.js siempre fresco (sin caché del celular) -->
+<script>document.write('<script src="contenido.js?v=' + Date.now() + '"><\/script>');</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
