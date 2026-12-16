@@ -102,8 +102,9 @@ const DIAS = [
   { dia: 15, tipo: "cancion", titulo: "Sparks", artista: "Coldplay",
     mensaje: "No importa lo que pase, yo me quedo contigo.", spotify: "7D0RhFcb3CrfPuTJ0obrod" },
 
-  { dia: 16, tipo: "cancion", titulo: "Me gustas tú", artista: "Manu Chao",
-    mensaje: "Me gusta el invierno, me gusta diciembre... pero me gustas tú.", enlace: yt("Manu Chao Me gustas tu") },
+  { dia: 16, tipo: "foto", titulo: "Cuando trabajábamos juntos",
+    imagen: "fotos/dia16.jpg",
+    texto: "Recuerdo tanto cuando trabajaba contigo, extraño esos tiempos cuando sonreíamos a cada rato, también peleábamos pero de mi parte éramos felices" },
 
   { dia: 17, tipo: "cupon", titulo: "Vale por un desayuno en la cama",
     texto: "Con todo lo que te gusta. Tú solo despierta 🥞☕" },
