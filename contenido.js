@@ -110,7 +110,7 @@ const DIAS = [
     salida: "00:00", llegada: "19:00",   // la moto llega a tu casa exactamente a las 7:00 p. m.
     enCamino: ["Ya salí, mi amor", "Voy en camino...", "Voy en camino...", "Ya casi llego (y el postre va bien guardado)", "¡Estoy muy cerca!"],
     alLlegar: "¡Ya llegué con tu postre! Sal a la puerta, mi niña",
-    texto: "Hoy tu regalo no está aquí... va en camino, y es un postre para ti 🍰\n\nTienes que esperar un poco porque no te voy a llevar a trabajar, ya no es mi culpa jsjsjs 😜\n\nMira cómo me voy acercando a tu casa, y cuando llegue, sal a la puerta por tu postre 🤍" },
+    texto: "Hoy tu regalito es un postre, espera que salga de trabajar y voy y te lo llevo, te amo mi niña" },
 
   { dia: 18, tipo: "carta", titulo: "Gracias",
     texto: "Gracias por tu paciencia, por tu cariño, por estar en los días buenos y en los no tan buenos. Gracias por elegirme cada día." },
