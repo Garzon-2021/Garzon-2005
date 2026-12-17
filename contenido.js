@@ -106,11 +106,11 @@ const DIAS = [
     imagen: "fotos/dia16.jpg",
     texto: "Recuerdo tanto cuando trabajaba contigo, extraño esos tiempos cuando sonreíamos a cada rato, también peleábamos pero de mi parte éramos felices" },
 
-  { dia: 17, tipo: "moto", titulo: "Voy en camino",
+  { dia: 17, tipo: "moto", titulo: "Voy en camino con un postre",
     salida: "00:00", llegada: "19:00",   // la moto llega a tu casa exactamente a las 7:00 p. m.
-    enCamino: ["Ya salí, mi amor", "Voy en camino...", "Voy en camino...", "Ya casi llego", "¡Estoy muy cerca!"],
-    alLlegar: "¡Ya llegué! Sal a la puerta, mi niña",
-    texto: "Hoy tu regalo no está aquí... va en camino.\n\nTienes que esperar un poco porque no te voy a llevar a trabajar, ya no es mi culpa jsjsjs 😜\n\nMira cómo me voy acercando a tu casa, y cuando llegue, sal a la puerta 🤍" },
+    enCamino: ["Ya salí, mi amor", "Voy en camino...", "Voy en camino...", "Ya casi llego (y el postre va bien guardado)", "¡Estoy muy cerca!"],
+    alLlegar: "¡Ya llegué con tu postre! Sal a la puerta, mi niña",
+    texto: "Hoy tu regalo no está aquí... va en camino, y es un postre para ti 🍰\n\nTienes que esperar un poco porque no te voy a llevar a trabajar, ya no es mi culpa jsjsjs 😜\n\nMira cómo me voy acercando a tu casa, y cuando llegue, sal a la puerta por tu postre 🤍" },
 
   { dia: 18, tipo: "carta", titulo: "Gracias",
     texto: "Gracias por tu paciencia, por tu cariño, por estar en los días buenos y en los no tan buenos. Gracias por elegirme cada día." },
