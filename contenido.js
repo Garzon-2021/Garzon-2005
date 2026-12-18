@@ -112,8 +112,15 @@ const DIAS = [
     alLlegar: "¡Ya llegué con tu postre! Sal a la puerta, mi niña",
     texto: "Hoy tu regalito es un postre, espera que salga de trabajar y voy y te lo llevo, te amo mi niña" },
 
-  { dia: 18, tipo: "carta", titulo: "Gracias",
-    texto: "Gracias por tu paciencia, por tu cariño, por estar en los días buenos y en los no tan buenos. Gracias por elegirme cada día." },
+  // Día 18: toda la página se pone en modo DoomsDay SOLO ese día (el 19 vuelve a la normalidad)
+  { dia: 18, tipo: "valecomida", titulo: "Vale por nuestros sacos navideños", clave: "sacos",
+    temaPagina: "doomsday", etiqueta: "Vale · Doomsday",
+    imagen: "fotos/dia18-vale-sacos.webp", premio: "Ir juntos a comprar nuestros sacos de Navidad",
+    texto: "Hoy es Doomsday, pero tranquila, el único destino inevitable es este: tú y yo con sacos navideños iguales.\n\nVamos juntos a escogerlos y yo invito. Es de un solo uso, así que piensa bien cómo los quieres 🎄",
+    pregunta: "¿Cómo quieres que sean nuestros sacos?", pista: "Color, diseño, dónde los compramos…",
+    botonElegir: "Elegir estos sacos", marca: "🧶", emoji: "🎄",
+    textoElegido: "Me encanta, mi vida. Mándamelo y cuadramos el día para ir por ellos 🤍",
+    textoUsado: "Este vale ya lo usamos. ¡Qué lindos nos vemos con nuestros sacos! 🤍" },
 
   { dia: 19, tipo: "reto", titulo: "Lista de deseos",
     texto: "Escribe 3 cosas que quieras que hagamos juntos el próximo año. Yo haré mi lista también y las comparamos 📝" },

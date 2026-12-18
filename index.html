@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calendario de Adviento</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600&family=Amatic+SC:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600&family=Amatic+SC:wght@700&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg1:#3b0d1a; --bg2:#6b1630; --gold:#f2c46d; --cream:#fff6ec;
@@ -143,6 +143,43 @@
   .agregar{border:2px dashed rgba(163,33,63,.45);background:none;color:var(--door);border-radius:10px;width:100%;
         padding:9px;font:inherit;font-weight:600;cursor:pointer;margin-top:2px}
   footer{position:relative;z-index:1;text-align:center;padding:0 16px 30px;opacity:.7;font-size:.9rem}
+
+  /* ===== Tema DoomsDay (solo el día que lo pida en contenido.js: temaPagina) ===== */
+  body.doom{--bg1:#060e09;--bg2:#1b3324;--gold:#e9c47a;--cream:#f4ead2;--door:#1f5e45;--door2:#123423;--ink:#22180c;
+    background:
+      radial-gradient(ellipse 80% 45% at 50% -8%,rgba(233,196,122,.32),transparent 70%),
+      repeating-linear-gradient(45deg,rgba(233,196,122,.035) 0 2px,transparent 2px 30px),
+      repeating-linear-gradient(-45deg,rgba(233,196,122,.035) 0 2px,transparent 2px 30px),
+      radial-gradient(circle at 50% 0%,var(--bg2),var(--bg1) 75%);
+    background-attachment:fixed}
+  body.doom::before,body.doom::after{content:"";position:fixed;top:28%;width:52vw;height:62vh;pointer-events:none;z-index:0;
+    background:radial-gradient(closest-side,rgba(255,186,84,.30),rgba(255,150,60,.08) 60%,transparent);
+    animation:antorcha 2.6s ease-in-out infinite alternate}
+  body.doom::before{left:-26vw}
+  body.doom::after{right:-26vw;animation-delay:-1.3s}
+  @keyframes antorcha{0%{opacity:.55;transform:scale(1)}25%{opacity:1}50%{opacity:.7;transform:scale(1.06)}75%{opacity:.95}100%{opacity:.8}}
+  body.doom h1{font-family:"Cinzel",serif;font-weight:900;font-size:clamp(1.9rem,6.4vw,3.3rem);letter-spacing:.05em;
+    background:linear-gradient(180deg,#fbe7b0,#d4a24a 60%,#9c7027);-webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:none;filter:drop-shadow(0 2px 10px rgba(255,180,80,.35))}
+  body.doom h1 .corazon{color:#c8243a}
+  body.doom .sub{font-family:"Cinzel",serif;letter-spacing:.06em;font-size:.95rem;color:var(--gold)}
+  body.doom .reloj div{border-color:rgba(233,196,122,.5);background:rgba(0,0,0,.35)}
+  body.doom .puerta{background:linear-gradient(145deg,#24563d,#0f2a1c);border:2px solid rgba(233,196,122,.55);
+    box-shadow:inset 0 0 0 4px rgba(0,0,0,.25),0 6px 16px rgba(0,0,0,.5)}
+  body.doom .casilla:nth-child(4n+2) .puerta{background:linear-gradient(145deg,#33402f,#141a12)}
+  body.doom .casilla:nth-child(5n+3) .puerta{background:linear-gradient(145deg,#b48a3e,#6e4f1c)}
+  body.doom .num{font-family:"Cinzel",serif;font-weight:900;font-size:2.3rem}
+  body.doom .dentro{background:#f3e6c8;color:#123423;box-shadow:inset 0 0 0 2px #c9a253,0 6px 16px rgba(0,0,0,.45)}
+  body.doom .dentro small{color:#8a6a2c}
+  body.doom .velo{background:rgba(3,10,6,.78)}
+  body.doom .carta{background-color:#f5ead0;border:2px solid #c9a253;
+    background-image:radial-gradient(ellipse at 50% 0%,rgba(233,196,122,.35),transparent 60%),
+      repeating-linear-gradient(transparent 0 31px,rgba(150,110,40,.12) 31px 32px)}
+  body.doom .carta h2{font-family:"Cinzel",serif;font-weight:900;font-size:1.65rem;letter-spacing:.03em;color:#123423}
+  body.doom .etiqueta{background:linear-gradient(90deg,#123423,#1f5e45);color:#f6dc9a}
+  body.doom .formvale textarea{border-color:rgba(31,94,69,.4)}
+  body.doom .formvale textarea:focus{border-color:#1f5e45}
+  body.doom footer{font-family:"Cinzel",serif;letter-spacing:.08em;color:var(--gold)}
 </style>
 </head>
 <body>
@@ -198,6 +235,16 @@
   const nombresTipo = { moto:"Sorpresa", valecomida:"Vale", lista:"Plan", carta:"Carta", cancion:"Canción", cupon:"Vale", foto:"Recuerdo", reto:"Reto" };
 
   document.getElementById("nombre").textContent = CONFIG.nombre;
+
+  // Tema especial de un solo día (ej: día 18 = DoomsDay). Al día siguiente vuelve a la normalidad.
+  // Para probarlo cualquier día: index.html?tema=doomsday
+  const TEMA = params.get("tema") || (DIAS.find(x => x.temaPagina && esHoy(x.dia)) || {}).temaPagina;
+  const DOOM = TEMA === "doomsday";
+  if (DOOM) {
+    document.body.classList.add("doom");
+    document.querySelector(".sub").textContent = "Hoy es Doomsday… pero el único destino inevitable eres tú";
+    document.querySelector("footer").textContent = "Hecho con mucho amor · Doomsday edition";
+  }
 
   // Cuenta regresiva
   const navidad = new Date(CONFIG.anio, 11, 25);
@@ -708,6 +755,14 @@
   function loop(t) {
     ctx.clearRect(0,0,cv.width,cv.height); ctx.fillStyle = "rgba(255,255,255,.8)";
     for (const c of copos) {
+      if (DOOM) {
+        // chispas doradas que suben, como de antorchas
+        c.y -= c.v * .8; c.x += Math.sin(t/900 + c.o) * .4;
+        if (c.y < -5) { c.y = cv.height + 5; c.x = Math.random()*cv.width; }
+        ctx.fillStyle = `rgba(255,${180 + (c.o * 10 | 0)},90,${(.35 + .45 * Math.abs(Math.sin(t/400 + c.o))).toFixed(2)})`;
+        ctx.beginPath(); ctx.arc(c.x, c.y, c.r * .7, 0, 7); ctx.fill();
+        continue;
+      }
       c.y += c.v; c.x += Math.sin(t/1500 + c.o) * .3;
       if (c.y > cv.height) { c.y = -5; c.x = Math.random()*cv.width; }
       ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, 7); ctx.fill();
