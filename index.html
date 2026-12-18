@@ -216,6 +216,14 @@
   @keyframes brilloVerde{50%{box-shadow:0 0 0 3px #e9c47a,0 0 30px rgba(61,220,151,.6),0 0 60px rgba(233,196,122,.4)}}
   body.doom .cuenta .titulo{font-family:"Cinzel",serif;letter-spacing:.2em}
   body.doom .reloj b{font-family:"Cinzel",serif;color:#f6dc9a}
+  body.doom header{padding-top:58px}
+  body.doom .esquina{position:absolute;top:10px;left:10px;z-index:2;display:flex;align-items:center;gap:6px;
+    font-family:"Cinzel",serif;font-weight:700;font-size:.68rem;letter-spacing:.06em;color:#f6dc9a;
+    padding:5px 11px 5px 8px;border:1px solid rgba(233,196,122,.6);border-radius:999px;
+    background:linear-gradient(90deg,rgba(18,52,35,.92),rgba(31,94,69,.85));box-shadow:0 4px 14px rgba(0,0,0,.45),0 0 14px rgba(61,220,151,.25);
+    transform:rotate(-3deg);animation:latido 2.4s ease-in-out infinite}
+  body.doom .esquina svg{width:15px;height:15px;flex:0 0 15px}
+  @keyframes latido{50%{box-shadow:0 4px 14px rgba(0,0,0,.45),0 0 22px rgba(61,220,151,.5)}}
   body.doom footer{font-family:"Cinzel",serif;letter-spacing:.08em;color:var(--gold)}
 </style>
 </head>
@@ -280,6 +288,8 @@
   if (DOOM) {
     document.body.classList.add("doom");
     document.body.insertAdjacentHTML("afterbegin", '<div id="fondoDoom"></div>');
+    document.querySelector("header").insertAdjacentHTML("afterbegin",
+      '<div class="esquina"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 11h18M7 3l2.5 4M13 3l2.5 4"/></svg>¡Por fin hoy vamos a ver Doomsday!</div>');
     document.querySelector(".sub").insertAdjacentHTML("afterend",
       '<div class="adorno"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg></div>');
     // Pantalla de carga de 10 segundos (una vez por visita)
