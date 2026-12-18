@@ -115,6 +115,7 @@ const DIAS = [
   // Día 18: toda la página se pone en modo DoomsDay SOLO ese día (el 19 vuelve a la normalidad)
   { dia: 18, tipo: "valecomida", titulo: "Vale por nuestros sacos navideños", clave: "sacos",
     temaPagina: "doomsday", etiqueta: "Vale · Doomsday",
+    portada: "fotos/dia18-doomsday.webp",   // póster de Avengers: Doomsday arriba del vale
     imagen: "fotos/dia18-vale-sacos.webp", premio: "Ir juntos a comprar nuestros sacos de Navidad",
     texto: "Hoy es Doomsday, pero tranquila, el único destino inevitable es este: tú y yo con sacos navideños iguales.\n\nVamos juntos a escogerlos y yo invito. Es de un solo uso, así que piensa bien cómo los quieres 🎄",
     pregunta: "¿Cómo quieres que sean nuestros sacos?", pista: "Color, diseño, dónde los compramos…",

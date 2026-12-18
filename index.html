@@ -179,6 +179,10 @@
   body.doom .etiqueta{background:linear-gradient(90deg,#123423,#1f5e45);color:#f6dc9a}
   body.doom .formvale textarea{border-color:rgba(31,94,69,.4)}
   body.doom .formvale textarea:focus{border-color:#1f5e45}
+  #fondoDoom{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:linear-gradient(180deg,rgba(6,14,9,.55),rgba(6,14,9,.35) 40%,rgba(6,14,9,.85)),url(fotos/dia18-doomsday.webp) center top/cover no-repeat;
+    opacity:.75}
+  .carta img.portada{display:block;width:100%;border-radius:12px;margin:4px 0 12px;border:2px solid #c9a253}
   body.doom footer{font-family:"Cinzel",serif;letter-spacing:.08em;color:var(--gold)}
 </style>
 </head>
@@ -242,6 +246,7 @@
   const DOOM = TEMA === "doomsday";
   if (DOOM) {
     document.body.classList.add("doom");
+    document.body.insertAdjacentHTML("afterbegin", '<div id="fondoDoom"></div>');
     document.querySelector(".sub").textContent = "Hoy es Doomsday… pero el único destino inevitable eres tú";
     document.querySelector("footer").textContent = "Hecho con mucho amor · Doomsday edition";
   }
@@ -310,6 +315,7 @@
     let h = `<button class="cerrar" aria-label="Cerrar">×</button>
              <span class="etiqueta">Día ${d.dia} · ${esc(d.etiqueta || nombresTipo[d.tipo] || "Sorpresa")}</span>
              <h2>${esc(d.titulo)}</h2>`;
+    if (d.portada) h += `<img class="portada" src="${esc(d.portada)}" alt="" onerror="this.remove()">`;
     if (d.tipo === "cancion") {
       if (d.artista) h += `<p class="artista">🎵 ${esc(d.artista)}</p>`;
       if (d.mensaje) h += `<div class="texto">${esc(d.mensaje)}</div>`;
