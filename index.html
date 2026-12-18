@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calendario de Adviento</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600&family=Amatic+SC:wght@700&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600&family=Amatic+SC:wght@700&family=Cinzel:wght@700;900&family=Chakra+Petch:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg1:#3b0d1a; --bg2:#6b1630; --gold:#f2c46d; --cream:#fff6ec;
@@ -183,6 +183,39 @@
     background:linear-gradient(180deg,rgba(6,14,9,.55),rgba(6,14,9,.35) 40%,rgba(6,14,9,.85)),url(fotos/dia18-doomsday.webp) center top/cover no-repeat;
     opacity:.75}
   .carta img.portada{display:block;width:100%;border-radius:12px;margin:4px 0 12px;border:2px solid #c9a253}
+  /* Pantalla de carga DOOMSDAY (10 s) */
+  #introDoom{position:fixed;inset:0;z-index:100;background:#070a09;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:28px;transition:opacity 1s ease,visibility 1s;font-family:"Chakra Petch",monospace}
+  #introDoom.fuera{opacity:0;visibility:hidden}
+  #introDoom .palabra{font-weight:600;font-size:clamp(1.8rem,9vw,3rem);letter-spacing:.42em;margin-right:-.42em;
+    color:transparent;-webkit-text-stroke:1px #1f6b4a;transition:color 1.2s,text-shadow 1.2s,-webkit-text-stroke-color 1.2s}
+  #introDoom .palabra span{display:inline-block;opacity:.25;transition:opacity .6s}
+  #introDoom .palabra span.on{opacity:1}
+  #introDoom.listo .palabra{color:#3ddc97;-webkit-text-stroke-color:#3ddc97;text-shadow:0 0 18px rgba(61,220,151,.55)}
+  #introDoom .fila{display:flex;align-items:center;gap:22px}
+  #introDoom .cuadros{display:flex;gap:7px}
+  #introDoom .cuadros i{width:7px;height:7px;background:#262b29;transition:background .25s,box-shadow .25s}
+  #introDoom .cuadros i.on{background:#3ddc97;box-shadow:0 0 8px rgba(61,220,151,.7)}
+  #introDoom .cuadros i.cur{background:#fff;box-shadow:0 0 8px rgba(255,255,255,.8)}
+  #introDoom .contador{color:#9aa39f;font-size:1rem;letter-spacing:.08em;font-variant-numeric:tabular-nums;min-width:3ch}
+  /* Detalles bonitos del tema */
+  #fondoDoom{box-shadow:inset 0 0 180px 70px #000}
+  body.doom .adorno{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px auto 0;color:var(--gold);max-width:320px}
+  body.doom .adorno::before,body.doom .adorno::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+  body.doom .adorno::after{background:linear-gradient(90deg,var(--gold),transparent)}
+  body.doom .adorno svg{width:18px;height:18px}
+  body.doom .puerta::after{content:"";position:absolute;inset:7px;border:1px solid rgba(233,196,122,.35);border-radius:9px;pointer-events:none}
+  body.doom .puerta{overflow:hidden}
+  body.doom .puerta::before{content:"";position:absolute;top:-50%;left:-120%;width:60%;height:200%;pointer-events:none;
+    background:linear-gradient(100deg,transparent,rgba(255,236,190,.16),transparent);transform:rotate(12deg);
+    animation:brilloDoom 6s ease-in-out infinite}
+  .casilla:nth-child(3n) .puerta::before{animation-delay:-2s}
+  .casilla:nth-child(3n+1) .puerta::before{animation-delay:-4s}
+  @keyframes brilloDoom{0%,60%{left:-120%}100%{left:160%}}
+  body.doom .casilla.hoy .puerta,body.doom .casilla.hoy .dentro{animation:brilloVerde 1.8s ease-in-out infinite}
+  @keyframes brilloVerde{50%{box-shadow:0 0 0 3px #e9c47a,0 0 30px rgba(61,220,151,.6),0 0 60px rgba(233,196,122,.4)}}
+  body.doom .cuenta .titulo{font-family:"Cinzel",serif;letter-spacing:.2em}
+  body.doom .reloj b{font-family:"Cinzel",serif;color:#f6dc9a}
   body.doom footer{font-family:"Cinzel",serif;letter-spacing:.08em;color:var(--gold)}
 </style>
 </head>
@@ -247,6 +280,38 @@
   if (DOOM) {
     document.body.classList.add("doom");
     document.body.insertAdjacentHTML("afterbegin", '<div id="fondoDoom"></div>');
+    document.querySelector(".sub").insertAdjacentHTML("afterend",
+      '<div class="adorno"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg></div>');
+    // Pantalla de carga de 10 segundos (una vez por visita)
+    let vista = false; try { vista = sessionStorage.getItem("introDoom") === "1"; } catch (e) {}
+    if (!vista) {
+      const N = 15, DUR = 10000;
+      const intro = document.createElement("div");
+      intro.id = "introDoom";
+      intro.innerHTML = `<div class="palabra">${[..."DOOMSDAY"].map(l => `<span>${l}</span>`).join("")}</div>
+        <div class="fila"><div class="cuadros">${"<i></i>".repeat(N)}</div><span class="contador">000</span></div>`;
+      document.body.appendChild(intro);
+      document.body.style.overflow = "hidden";
+      const cuadros = intro.querySelectorAll(".cuadros i"), letras = intro.querySelectorAll(".palabra span");
+      const cont = intro.querySelector(".contador"), t0 = Date.now();
+      const paso = () => {
+        const ahora = Date.now();
+        const p = Math.min(1, (ahora - t0) / DUR);
+        // avanza a saltitos, como una carga de verdad
+        const pc = Math.floor(100 * (p < 1 ? Math.pow(p, 1.15) - Math.sin(p * 40) * .006 * (1 - p) : 1));
+        const n = Math.max(0, Math.min(100, pc));
+        cont.textContent = String(n).padStart(3, "0");
+        const k = Math.floor(n / 100 * N);
+        cuadros.forEach((c, i) => { c.className = i < k ? "on" : i === k && n < 100 ? "cur" : ""; });
+        letras.forEach((l, i) => l.classList.toggle("on", n >= (i + 1) * 11));
+        if (p < 1) return setTimeout(paso, 60);
+        intro.classList.add("listo");
+        try { sessionStorage.setItem("introDoom", "1"); } catch (e) {}
+        setTimeout(() => { intro.classList.add("fuera"); document.body.style.overflow = ""; }, 1100);
+        setTimeout(() => intro.remove(), 2300);
+      };
+      paso();
+    }
     document.querySelector(".sub").textContent = "Hoy es Doomsday… pero el único destino inevitable eres tú";
     document.querySelector("footer").textContent = "Hecho con mucho amor · Doomsday edition";
   }
@@ -482,7 +547,8 @@
   const leerVale = d => { try { return JSON.parse(localStorage.getItem(claveVale(d))) || {}; } catch (e) { return {}; } };
   const guardarVale = (d, v) => { try { localStorage.setItem(claveVale(d), JSON.stringify(v)); } catch (e) {} };
   const marca = d => d.marca || "📍";
-  const msgVale = (d, v) => `Mi vale del día ${d.dia} 🎟️: ${d.premio.toLowerCase()}. Elijo: ${v.lugar} ${d.emoji || "🍽️"}`;
+  const msgVale = (d, v) => v.lugar ? `Mi vale del día ${d.dia} 🎟️: ${d.premio.toLowerCase()}. Elijo: ${v.lugar} ${d.emoji || "🍽️"}`
+    : `Mi vale del día ${d.dia} 🎟️: ${d.premio.toLowerCase()} ${d.emoji || "🎁"}`;
 
   function pintarVale(d) {
     const zona = document.getElementById("valeZona");
@@ -496,7 +562,7 @@
           ${v.lugar ? `<span class="lugar">${marca(d)} ${esc(v.lugar)}</span>` : ""}</div>
         <span class="sello">${sello}</span>
       </div>`;
-    if (!v.lugar) {
+    if (!v.lugar && !d.sinFormulario) {
       h += `<div class="texto">${esc(d.texto)}</div>
         <div class="formvale">
           <label for="lugarVale">${esc(d.pregunta || "¿A dónde quieres ir a comer?")}</label>
@@ -506,7 +572,7 @@
         </div>`;
     } else {
       const msg = msgVale(d, v);
-      h += `<div class="texto">${esc(v.usado ? (d.textoUsado || "Este vale ya lo usamos. ¡Gracias por la comida juntos! 🤍") : (d.textoElegido || "Elige el lugar, no importa cuál sea, solo dime fecha y vamos mi vida"))}</div>
+      h += `<div class="texto">${esc(v.usado ? (d.textoUsado || "Este vale ya lo usamos. ¡Gracias por la comida juntos! 🤍") : (v.lugar ? (d.textoElegido || "Elige el lugar, no importa cuál sea, solo dime fecha y vamos mi vida") : d.texto))}</div>
         <div class="acciones">
           <button id="guardarImg" type="button">Guardar el vale en mi celular</button>
           <button id="enviarImg" class="wa" type="button" hidden>Mandárselo con la foto del vale</button>
@@ -533,7 +599,7 @@
     // Compartir la imagen + texto (el menú del celular deja escoger WhatsApp y su chat).
     // La imagen se prepara antes para que el toque abra el menú al instante (Safari lo exige).
     const env = document.getElementById("enviarImg");
-    if (env && v.lugar) {
+    if (env && (v.lugar || d.sinFormulario)) {
       const msg = msgVale(d, v);
       crearImagenVale(d, v).then(file => {
         if (!(navigator.canShare && navigator.canShare({ files: [file] }))) return;
@@ -568,7 +634,7 @@
       }
       y += W * .02;
       x.fillStyle = "#a3213f";
-      const t2 = W * .058; for (const l of lineas(marca(d) + " " + v.lugar, t2)) { x.font = `700 ${t2}px "Amatic SC"`; x.fillText(l, izq, y); y += t2 * 1.02; }
+      const t2 = W * .058; if (v.lugar) for (const l of lineas(marca(d) + " " + v.lugar, t2)) { x.font = `700 ${t2}px "Amatic SC"`; x.fillText(l, izq, y); y += t2 * 1.02; }
       x.save(); x.translate(W * .835, H * .13); x.rotate(-10 * Math.PI / 180);
       x.font = `700 ${W * .054}px "Amatic SC"`; const s = v.usado ? "Ya usado ✓" : "Válido 1 vez";
       const sw = x.measureText(s).width + W * .04, sh = W * .07;
