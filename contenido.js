@@ -121,8 +121,8 @@ const DIAS = [
     emoji: "🎄",
     textoUsado: "Este vale ya lo usamos. ¡Qué lindos nos vemos con nuestros sacos! 🤍" },
 
-  { dia: 19, tipo: "reto", titulo: "Lista de deseos",
-    texto: "Escribe 3 cosas que quieras que hagamos juntos el próximo año. Yo haré mi lista también y las comparamos 📝" },
+  { dia: 19, tipo: "cancion", titulo: "Si Supieras", artista: "Kevin Kaarl",
+    mensaje: "No sabes cuánto te amo mi niña.", spotify: "0bRo3KV2Ocmpa7N6HWEyiH" },
 
   { dia: 20, tipo: "cancion", titulo: "All I Want for Christmas Is You", artista: "Mariah Carey",
     mensaje: "Clásico, pero es la verdad: lo único que quiero esta Navidad eres tú 🎄", enlace: yt("Mariah Carey All I Want for Christmas Is You") },
