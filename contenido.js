@@ -124,8 +124,12 @@ const DIAS = [
   { dia: 19, tipo: "cancion", titulo: "Si Supieras", artista: "Kevin Kaarl",
     mensaje: "No sabes cuánto te amo mi niña.", spotify: "0bRo3KV2Ocmpa7N6HWEyiH" },
 
-  { dia: 20, tipo: "cancion", titulo: "All I Want for Christmas Is You", artista: "Mariah Carey",
-    mensaje: "Clásico, pero es la verdad: lo único que quiero esta Navidad eres tú 🎄", enlace: yt("Mariah Carey All I Want for Christmas Is You") },
+  { dia: 20, tipo: "valecomida", titulo: "Vale por un mug navideño", clave: "mug",
+    sinFormulario: true,   // sin cuadro de texto: no escoge nada, solo lo guarda/manda
+    imagen: "fotos/dia20-vale-mug.webp", premio: "Un mug navideño para ti",
+    texto: "Hoy te toca un mug navideño, para tus chocolatitos calientes de diciembre (y para que cada vez que lo uses te acuerdes de mí).\n\nYo me encargo de escogerlo, tú solo guarda bien este vale 🎄",
+    emoji: "☕",
+    textoUsado: "Este vale ya lo usamos. ¡Que lo disfrutes con un chocolatico caliente! 🤍" },
 
   { dia: 21, tipo: "foto", titulo: "Nuestra aventura",
     imagen: "fotos/dia21.jpg", texto: "Y las que nos faltan por vivir." },
