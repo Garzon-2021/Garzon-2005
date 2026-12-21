@@ -131,8 +131,8 @@ const DIAS = [
     emoji: "☕",
     textoUsado: "Este vale ya lo usamos. ¡Que lo disfrutes con un chocolatico caliente! 🤍" },
 
-  { dia: 21, tipo: "foto", titulo: "Nuestra aventura",
-    imagen: "fotos/dia21.jpg", texto: "Y las que nos faltan por vivir." },
+  { dia: 21, tipo: "carta", titulo: "Gracias por todo",
+    texto: "Ya casi es 24, mi vida, y para ir terminando este calendario me gustaría darte una última carta.\n\nSolo te quería agradecer por todo lo que haces por mí, por ser tan especial conmigo. Eres lo mejor que la vida me ha dado. Te amo muchísimo.\n\nY de verdad no tengo palabras para explicarte cuán agradecido estoy contigo por todo. Eres el centro de mi universo, eres lo más bonito que tengo y que Dios me ha dado. Te amo mucho, mi vida. Te amo de tal forma que no sé cómo explicarlo. A pesar de los malos momentos, seguimos juntos y seguimos adelante.\n\nEres el regalo más bonito que Dios me ha dado. Te amo mucho, mi niña." },
 
   { dia: 22, tipo: "cupon", titulo: "Vale por un 'tienes razón'",
     texto: "Úsalo sabiamente en cualquier discusión. Solo uno. 😏" },
