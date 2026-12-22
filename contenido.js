@@ -134,8 +134,9 @@ const DIAS = [
   { dia: 21, tipo: "carta", titulo: "Gracias por todo",
     texto: "Ya casi es 24, mi vida, y para ir terminando este calendario me gustaría darte una última carta.\n\nSolo te quería agradecer por todo lo que haces por mí, por ser tan especial conmigo. Eres lo mejor que la vida me ha dado. Te amo muchísimo.\n\nY de verdad no tengo palabras para explicarte cuán agradecido estoy contigo por todo. Eres el centro de mi universo, eres lo más bonito que tengo y que Dios me ha dado. Te amo mucho, mi vida. Te amo de tal forma que no sé cómo explicarlo. A pesar de los malos momentos, seguimos juntos y seguimos adelante.\n\nEres el regalo más bonito que Dios me ha dado. Te amo mucho, mi niña." },
 
-  { dia: 22, tipo: "cupon", titulo: "Vale por un 'tienes razón'",
-    texto: "Úsalo sabiamente en cualquier discusión. Solo uno. 😏" },
+  { dia: 22, tipo: "foto", titulo: "Nuestro viaje al Eje Cafetero",
+    imagen: "fotos/dia22.jpg",
+    texto: "Un recuerdito de cuando fuimos al Eje Cafetero, para mí el mejor viaje que hemos tenido juntos\nVamos por más aventuras de la manito" },
 
   { dia: 23, tipo: "carta", titulo: "Lo que viene",
     texto: "Pienso en el futuro y en todos mis planes estás tú. Ojalá muchas navidades más juntos." },
