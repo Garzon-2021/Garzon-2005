@@ -174,6 +174,7 @@ function abrirWrapped(w, alCerrar) {
     hechas = hechas || hacerTarjetas();
     const cs = await hechas, caja = donde.querySelector("[data-tarjetas]");
     cs.forEach((c, i) => { c.setAttribute("role", "img"); c.setAttribute("aria-label", "Tarjeta " + (i + 1)); caja.appendChild(c); });
+    caja.style.paddingInline = Math.max(0, (caja.clientWidth - cs[0].offsetWidth) / 2) + "px";   // la primera queda centrada
   }
   async function compartir(boton) {
     const caja = pant.querySelector(".tarjetas"), r = caja.getBoundingClientRect(), medio = r.left + r.width / 2;
