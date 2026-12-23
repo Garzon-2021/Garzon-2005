@@ -138,8 +138,41 @@ const DIAS = [
     imagen: "fotos/dia22.jpg",
     texto: "Un recuerdito de cuando fuimos al Eje Cafetero, para mí el mejor viaje que hemos tenido juntos\nVamos por más aventuras de la manito" },
 
-  { dia: 23, tipo: "carta", titulo: "Lo que viene",
-    texto: "Pienso en el futuro y en todos mis planes estás tú. Ojalá muchas navidades más juntos." },
+  // Día 23: "wrapped" de los dos, en historias a pantalla completa (se dibuja en wrapped.js)
+  { dia: 23, tipo: "wrapped", titulo: "Nuestra vida juntos",
+    para: "Alison", de: "Santiago", anio: 2026,
+    saludo: "Mi vida, te preparé este wrapped",
+    desde: "2023-09-21",   // los días juntos se cuentan solos desde esta fecha
+    horas: "aguantándome",
+    // Música de fondo: ella le da play en la primera pantalla y sigue sonando en las demás
+    musica: { spotify: "2kfGoV9a5dbSKCNmUWH2ZF", titulo: "Turning Page", aviso: "Dale play a la música y luego abre tu regalo" },
+    portada: { titulo: "Nuestra vida juntos", foto: "fotos/dia23-portada.jpg", pie: "Alison y Santiago" },
+    cifras: [
+      { intro: "Primero…", n: 3100, texto: "besos (aprox.)" },
+      { intro: "Y también…", n: 5120, texto: "minutos en llamadas" },
+      { intro: "Y además…", n: 6710, texto: "veces que te dije «te\u00a0amo»" },
+    ],
+    momentos: [   // salen en este orden, del 1 en adelante
+      { titulo: "Viajando por el Eje Cafetero", foto: "fotos/dia23-eje-cafetero.jpg" },
+      { titulo: "Nuestra segunda noche de velitas", mes: "diciembre", foto: "fotos/dia23-velitas.jpg" },
+      { titulo: "Tu primer cumpleaños juntos", mes: "marzo", foto: "fotos/dia23-cumple-ella.jpg" },
+      { titulo: "Nuestro primer viaje", mes: "julio", foto: "fotos/dia23-viaje.jpg" },
+      { titulo: "Conociendo Villa de Leyva", foto: "fotos/dia23-villa-de-leyva.jpg" },
+      { titulo: "El primer cumpleaños que me celebraste", mes: "septiembre", foto: "fotos/dia23-cumple-el.jpg" },
+    ],
+    mes: { nombre: "marzo", porque: "Porque es tu cumpleaños, y nada me hace más feliz que darte detallitos." },
+    somos: { nombre: "los foodies", texto: "Nuestra relación se mide en restaurantes probados." },
+    premios: [
+      { premio: "Premio a quien tarda más en arreglarse", gana: "Alison" },
+      { premio: "Premio a quien se enoja con hambre", gana: "Alison" },
+      { premio: "Premio a quien se duerme en las pelis", gana: "Los dos" },
+      { premio: "Premio a quien duerme más", gana: "Santiago" },
+    ],
+    planes: ["Subir un nevado", "Ir a cenar en la noche", "Ir a un barcito bonito"],
+    carta: [
+      "La verdad no sé cómo agradecerte por tan linda compañía que me haces, eres lo mejor que la vida me ha dado, y espero seguir contigo por muchos años más.",
+      "Lo siento por todas las peleas que hemos tenido y los malentendidos que no hemos sabido resolver, solo quiero decirte que te amo con toda mi alma.",
+    ] },
 
   { dia: 24, tipo: "carta", titulo: "Feliz Navidad, mi amor ❤️",
     texto: "Llegamos al último día.\n\nEspero que cada puertita te haya sacado una sonrisa, porque tú me sacas mil todos los días.\n\nTe amo más de lo que cabe en 24 cartitas.\n\nFeliz Navidad." },
