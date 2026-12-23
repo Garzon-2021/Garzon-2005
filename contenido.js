@@ -144,6 +144,8 @@ const DIAS = [
     saludo: "Mi vida, te preparé este wrapped",
     desde: "2023-09-21",   // los días juntos se cuentan solos desde esta fecha
     horas: "aguantándome",
+    // Música de fondo: ella le da play en la primera pantalla y sigue sonando en las demás
+    musica: { spotify: "2kfGoV9a5dbSKCNmUWH2ZF", titulo: "Turning Page", aviso: "Dale play a la música y luego abre tu regalo" },
     portada: { titulo: "Nuestra vida juntos", foto: "fotos/dia23-portada.jpg", pie: "Alison y Santiago" },
     cifras: [
       { intro: "Primero…", n: 3100, texto: "besos (aprox.)" },

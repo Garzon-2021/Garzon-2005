@@ -16,6 +16,14 @@
 .wrapped .barras i::before{content:"";display:block;height:100%;width:100%;background:currentColor;transform:scaleX(var(--p,0));transform-origin:left}
 .wrapped .salir{position:absolute;z-index:4;top:calc(env(safe-area-inset-top) + 20px);right:6px;width:44px;height:44px;border:0;background:none;color:inherit;font:400 28px/1 system-ui;cursor:pointer}
 .wrapped .salir.clara{color:var(--crema)}
+.wrapped .nota-musical{position:absolute;z-index:4;top:calc(env(safe-area-inset-top) + 20px);left:6px;width:44px;height:44px;border:0;background:none;color:inherit;font:700 22px/1 system-ui;cursor:pointer}
+.wrapped .nota-musical.clara{color:var(--crema)}
+.wrapped .nota-musical[hidden]{display:none}
+.wrapped .musica{position:absolute;z-index:5;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);transform:translateY(calc(100% + 60px));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.wrapped .musica.ver{transform:none}
+.wrapped .musica iframe{display:block;width:100%;height:80px;border:0;border-radius:12px}
+.wrapped .musica p{display:none;margin:0 0 10px;text-align:center;color:var(--crema);font-size:15px;font-weight:600;letter-spacing:0}
+.wrapped .musica.inicio p{display:block}
 .wrapped em{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-style:italic;letter-spacing:-.01em}
 .wrapped h3{margin:0;font-size:11cqw;line-height:1.02;font-weight:800}
 .wrapped h3 em{font-size:1.12em}

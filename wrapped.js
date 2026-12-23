@@ -20,7 +20,7 @@ function abrirWrapped(w, alCerrar) {
   const pon = (color, seg, html, extra) => P.push(Object.assign({ color, seg, html }, extra));
   pon("oscura", 0, `<div class="centro"><h3>${palabras(w.saludo)}</h3></div>
     <div class="medio centro"><svg class="sobre" viewBox="0 0 200 150" aria-hidden="true"><rect x="5" y="8" width="190" height="122" rx="12" fill="#fff3e6" stroke="#ff78d2" stroke-width="6"/><path d="M8 14l92 68 92-68" fill="none" stroke="#ff78d2" stroke-width="6" stroke-linejoin="round"/><path transform="translate(66 78) scale(.68)" fill="#f0134d" stroke="#fff3e6" stroke-width="5" d="${TRAZO}"/></svg></div>
-    <div class="centro"><button class="bot rojo" data-ir="1">Toca para abrir</button></div>`);
+    <div class="centro"${w.musica ? ' style="padding-bottom:128px"' : ""}><button class="bot rojo" data-ir="1">Toca para abrir</button></div>`);
   pon("c-rojo", 5, `<div class="centro"><h3>${palabras(w.portada.titulo)}</h3></div><div class="medio centro">${polaroid(w.portada.foto, w.portada.pie, -4)}</div><div class="centro grande">${w.anio}</div>`);
   pon("c-rosa", 6, `<div class="centro suave"><em>Hemos pasado</em></div><div class="medio centro"><div class="corazon">${CORAZON}<b data-num="${dias}">0</b></div></div>
     <div class="centro"><h3>días</h3><p class="nota" style="margin-top:2cqw">Son ${miles(dias * 24)} horas ${esc(w.horas)}</p></div>`);
@@ -46,10 +46,13 @@ function abrirWrapped(w, alCerrar) {
   // ---------- Armado ----------
   const raiz = document.createElement("div");
   raiz.className = "wrapped"; raiz.setAttribute("role", "dialog"); raiz.setAttribute("aria-modal", "true"); raiz.setAttribute("aria-label", "Nuestro año");
-  raiz.innerHTML = `<div class="marco"><div class="barras">${P.slice(1).map(() => "<i></i>").join("")}</div><button class="salir" aria-label="Cerrar">×</button></div>`;
+  raiz.innerHTML = `<div class="marco"><div class="barras">${P.slice(1).map(() => "<i></i>").join("")}</div><button class="salir" aria-label="Cerrar">×</button>${w.musica ? `<button class="nota-musical" aria-label="Mostrar u ocultar la música">♪</button>
+    <div class="musica"><p>${esc(w.musica.aviso)}</p><iframe src="https://open.spotify.com/embed/track/${encodeURIComponent(w.musica.spotify)}?utm_source=generator&theme=0" height="80" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Spotify: ${esc(w.musica.titulo)}"></iframe></div>` : ""}</div>`;
   document.body.appendChild(raiz);
   const antesScroll = document.body.style.overflow; document.body.style.overflow = "hidden";
   const marco = raiz.firstChild, barras = marco.querySelector(".barras"), rayas = barras.children, salir = marco.querySelector(".salir");
+  // El reproductor nunca se quita mientras el wrapped está abierto: solo se esconde, para que la música siga
+  const musica = marco.querySelector(".musica"), notaMusical = marco.querySelector(".nota-musical");
   let actual = -1, t = 0, pausa = false, ant = null, vivo = true, pant = null;
   [w.portada.foto].concat(M.map(m => m.foto)).filter(Boolean).forEach(f => { new Image().src = f; });
 
@@ -64,6 +67,7 @@ function abrirWrapped(w, alCerrar) {
     const clara = P[n].color === "oscura";
     barras.classList.toggle("clara", clara); salir.classList.toggle("clara", clara);
     barras.style.visibility = n ? "" : "hidden";
+    if (musica) { musica.classList.toggle("ver", !n); musica.classList.toggle("inicio", !n); notaMusical.hidden = !n; notaMusical.classList.toggle("clara", clara); }
     for (let i = 0; i < rayas.length; i++) rayas[i].style.setProperty("--p", i < n - 1 || !P[n].seg ? 1 : 0);
     pant.querySelectorAll("img").forEach(im => { im.onerror = () => { im.parentNode.innerHTML = CORAZON; }; });
     pant.querySelectorAll("[data-num]").forEach(e => { e.textContent = calmado ? miles(e.dataset.num) : "0"; });
@@ -85,17 +89,18 @@ function abrirWrapped(w, alCerrar) {
   // Tocar a la derecha avanza, a la izquierda regresa, dejar el dedo pausa
   let bajo = 0;
   const frenar = si => { pausa = si; raiz.classList.toggle("quieto", si); };
-  marco.addEventListener("pointerdown", e => { bajo = Date.now(); if (!e.target.closest("button,a,.tarjetas")) frenar(true); });
+  marco.addEventListener("pointerdown", e => { bajo = Date.now(); if (!e.target.closest("button,a,.tarjetas,.musica")) frenar(true); });
   ["pointerup", "pointercancel", "pointerleave"].forEach(n => marco.addEventListener(n, () => frenar(false)));
   marco.addEventListener("click", e => {
     const b = e.target.closest("button,a");
     if (b) {
       if (b === salir) cerrar();
+      else if (b === notaMusical) musica.classList.toggle("ver");
       else if (b.dataset.ir) ir(+b.dataset.ir);
       else if (b.hasAttribute("data-compartir")) compartir(b);
       return;
     }
-    if (e.target.closest(".tarjetas") || Date.now() - bajo > 350) return;
+    if (e.target.closest(".tarjetas,.musica") || Date.now() - bajo > 350) return;
     const r = marco.getBoundingClientRect();
     ir(actual + (actual && (e.clientX - r.left) < r.width * .3 ? -1 : 1));
   });
