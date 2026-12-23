@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calendario de Adviento</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600&family=Amatic+SC:wght@700&family=Cinzel:wght@700;900&family=Chakra+Petch:wght@500;600&family=Bricolage+Grotesque:wght@600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-<link href="wrapped.css?v=2" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600&family=Amatic+SC:wght@700&family=Cinzel:wght@700;900&family=Chakra+Petch:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg1:#3b0d1a; --bg2:#6b1630; --gold:#f2c46d; --cream:#fff6ec;
@@ -89,6 +88,13 @@
   .cupon .icono{width:44px;height:44px;color:var(--door);stroke-width:1.4}
   .icono{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
   .cupon .texto{font-size:1.1rem}
+  /* Día 23: cajita que lleva al wrapped */
+  .cajita{text-align:center;padding:4px 0 8px}
+  .cajita svg{display:block;width:150px;margin:18px auto 10px}
+  .cajita .tapa{transform-origin:80px 68px;animation:asoma 2.4s ease-in-out infinite}
+  @keyframes asoma{0%,55%,100%{transform:none}65%{transform:translateY(-9px) rotate(-4deg)}75%{transform:translateY(-7px) rotate(4deg)}85%{transform:none}}
+  .cajita .boton{font-size:1.1rem;padding:14px 28px}
+  @media (prefers-reduced-motion:reduce){.cajita .tapa{animation:none}}
   .firma{font-family:"Dancing Script",cursive;font-size:1.5rem;text-align:right;margin-top:18px;color:var(--door2)}
   iframe{border:0;width:100%;border-radius:12px;margin-top:12px}
   /* Vale por una comida (día 4) */
@@ -245,7 +251,7 @@
 </div>
 
 <!-- Carga contenido.js siempre fresco (sin caché del celular) -->
-<script>document.write('<script src="contenido.js?v=' + Date.now() + '"><\/script><script src="wrapped.js?v=' + Date.now() + '"><\/script>');</script>
+<script>document.write('<script src="contenido.js?v=' + Date.now() + '"><\/script>');</script>
 <script>
 (() => {
   const params = new URLSearchParams(location.search);
@@ -390,7 +396,10 @@
 
   function mostrar(d) {
     if (d.tipo === "wrapped") {
-      abrirWrapped(d, () => { if (volteada) { volteada.classList.remove("volteada"); volteada = null; } });
+      abrirModal(`<button class="cerrar" aria-label="Cerrar">×</button><div class="cajita">
+        <span class="etiqueta">Día ${d.dia} · ${esc(nombresTipo.wrapped)}</span>
+        <svg viewBox="0 0 160 140" aria-hidden="true"><g class="tapa"><path d="M80 40C62 40 44 34 44 21c0-10 11-15 20-10 9 5 16 29 16 29zm0 0c18 0 36-6 36-19 0-10-11-15-20-10-9 5-16 29-16 29z" fill="none" stroke="#f2c46d" stroke-width="7" stroke-linejoin="round"/><rect x="16" y="40" width="128" height="28" rx="6" fill="#a3213f"/><rect x="68" y="40" width="24" height="28" fill="#f2c46d"/></g><path d="M26 72h108v54a8 8 0 0 1-8 8H34a8 8 0 0 1-8-8z" fill="#7f1630"/><path d="M68 72h24v62H68z" fill="#f2c46d"/></svg>
+        <h2>${esc(d.titulo)}</h2><a class="boton" href="wrapped.html${location.search}">${esc(d.boton)}</a></div>`);
       return;
     }
     let h = `<button class="cerrar" aria-label="Cerrar">×</button>

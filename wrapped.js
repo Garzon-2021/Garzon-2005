@@ -20,7 +20,7 @@ function abrirWrapped(w, alCerrar) {
   const pon = (color, seg, html, extra) => P.push(Object.assign({ color, seg, html }, extra));
   pon("oscura", 0, `<div class="centro"><h3>${palabras(w.saludo)}</h3></div>
     <div class="medio centro"><svg class="sobre" viewBox="0 0 200 150" aria-hidden="true"><rect x="5" y="8" width="190" height="122" rx="12" fill="#fff3e6" stroke="#ff78d2" stroke-width="6"/><path d="M8 14l92 68 92-68" fill="none" stroke="#ff78d2" stroke-width="6" stroke-linejoin="round"/><path transform="translate(66 78) scale(.68)" fill="#f0134d" stroke="#fff3e6" stroke-width="5" d="${TRAZO}"/></svg></div>
-    <div class="centro"${w.musica ? ' style="padding-bottom:128px"' : ""}><button class="bot rojo" data-ir="1">Toca para abrir</button></div>`);
+    <div class="centro"><button class="bot rojo" data-ir="1">Toca para abrir</button></div>`);
   pon("c-rojo", 5, `<div class="centro"><h3>${palabras(w.portada.titulo)}</h3></div><div class="medio centro">${polaroid(w.portada.foto, w.portada.pie, -4)}</div><div class="centro grande">${w.anio}</div>`);
   pon("c-rosa", 6, `<div class="centro suave"><em>Hemos pasado</em></div><div class="medio centro"><div class="corazon">${CORAZON}<b data-num="${dias}">0</b></div></div>
     <div class="centro"><h3>días</h3><p class="nota" style="margin-top:2cqw">Son ${miles(dias * 24)} horas ${esc(w.horas)}</p></div>`);
@@ -46,12 +46,11 @@ function abrirWrapped(w, alCerrar) {
   // ---------- Armado ----------
   const raiz = document.createElement("div");
   raiz.className = "wrapped"; raiz.setAttribute("role", "dialog"); raiz.setAttribute("aria-modal", "true"); raiz.setAttribute("aria-label", "Nuestro año");
-  raiz.innerHTML = `<div class="marco"><div class="barras">${P.slice(1).map(() => "<i></i>").join("")}</div><button class="salir" aria-label="Cerrar">×</button>${w.musica ? `<button class="nota-musical" aria-label="Mostrar u ocultar la música">♪</button>
-    <div class="musica"><p>${esc(w.musica.aviso)}</p><iframe src="https://open.spotify.com/embed/track/${encodeURIComponent(w.musica.spotify)}?utm_source=generator&theme=0" height="80" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Spotify: ${esc(w.musica.titulo)}"></iframe></div>` : ""}</div>`;
+  raiz.innerHTML = `<div class="marco"><div class="barras">${P.slice(1).map(() => "<i></i>").join("")}</div><button class="salir" aria-label="Cerrar">×</button>${w.musica ? `<button class="nota-musical" aria-label="Mostrar u ocultar la música" hidden>♪</button>
+    <div class="musica" inert><p>Toca ▶ para que suene nuestra canción</p><div class="video"><div></div></div></div>` : ""}</div>`;
   document.body.appendChild(raiz);
   const antesScroll = document.body.style.overflow; document.body.style.overflow = "hidden";
   const marco = raiz.firstChild, barras = marco.querySelector(".barras"), rayas = barras.children, salir = marco.querySelector(".salir");
-  // El reproductor nunca se quita mientras el wrapped está abierto: solo se esconde, para que la música siga
   const musica = marco.querySelector(".musica"), notaMusical = marco.querySelector(".nota-musical");
   let actual = -1, t = 0, pausa = false, ant = null, vivo = true, pant = null;
   [w.portada.foto].concat(M.map(m => m.foto)).filter(Boolean).forEach(f => { new Image().src = f; });
@@ -67,7 +66,7 @@ function abrirWrapped(w, alCerrar) {
     const clara = P[n].color === "oscura";
     barras.classList.toggle("clara", clara); salir.classList.toggle("clara", clara);
     barras.style.visibility = n ? "" : "hidden";
-    if (musica) { musica.classList.toggle("ver", !n); musica.classList.toggle("inicio", !n); notaMusical.hidden = !n; notaMusical.classList.toggle("clara", clara); }
+    if (musica) { notaMusical.hidden = !n; notaMusical.classList.toggle("clara", clara); }
     for (let i = 0; i < rayas.length; i++) rayas[i].style.setProperty("--p", i < n - 1 || !P[n].seg ? 1 : 0);
     pant.querySelectorAll("img").forEach(im => { im.onerror = () => { im.parentNode.innerHTML = CORAZON; }; });
     pant.querySelectorAll("[data-num]").forEach(e => { e.textContent = calmado ? miles(e.dataset.num) : "0"; });
@@ -77,13 +76,49 @@ function abrirWrapped(w, alCerrar) {
     if (!vivo) return;
     requestAnimationFrame(cuadro);
     const dt = ant === null ? 0 : Math.min(.1, (ms - ant) / 1000); ant = ms;
-    if (pausa) return;
+    if (pausa || musicaVisible()) return;
     t += dt;
     if (!calmado) pant.querySelectorAll("[data-num]").forEach(e => { const k = Math.min(1, t / 1.8); e.textContent = miles(e.dataset.num * (1 - Math.pow(1 - k, 4))); });
     const seg = P[actual].seg;
     if (!seg) return;
     rayas[actual - 1].style.setProperty("--p", Math.min(1, t / seg));
     if (t >= seg && !calmado) ir(actual + 1);
+  }
+
+  // ---------- Canción de fondo (YouTube) ----------
+  // Arranca con el toque de "Toca para abrir". Si el celular no la deja arrancar sola, sale el video para darle play.
+  // El video nunca se quita mientras el wrapped está abierto: solo se esconde, para que la canción siga.
+  let yt = null, ytListo = false, pedida = false, suena = false, falla = false;
+  const musicaVisible = () => !!musica && musica.classList.contains("ver");
+  function verMusica(si) { musica.classList.toggle("ver", si); musica.inert = !si; }
+  function sonar() {
+    if (!musica || suena || falla) return;
+    pedida = true;
+    if (ytListo) yt.playVideo();
+    setTimeout(() => { if (vivo && ytListo && !suena && !falla) verMusica(true); }, 2000);
+  }
+  function ponerVideo() {
+    yt = new YT.Player(musica.querySelector(".video > div"), {
+      videoId: w.musica.youtube, width: "100%", height: "200",
+      playerVars: { playsinline: 1, loop: 1, playlist: w.musica.youtube, rel: 0 },
+      events: {
+        onReady() { ytListo = true; yt.setVolume(w.musica.volumen); if (pedida) sonar(); },   // en iPhone manda el volumen del celular
+        onStateChange(e) { if (e.data === 1 && !suena) { suena = true; yt.setVolume(w.musica.volumen); setTimeout(() => verMusica(false), 900); } },
+        onAutoplayBlocked() { if (pedida && !suena) verMusica(true); },
+        onError() {
+          falla = true;
+          musica.innerHTML = `<p>No se pudo cargar la canción aquí.</p><a class="bot" href="https://youtu.be/${encodeURIComponent(w.musica.youtube)}" target="_blank" rel="noopener">Escúchala en YouTube</a>`;
+        },
+      },
+    });
+  }
+  if (musica) {
+    if (window.YT && YT.Player) ponerVideo();
+    else {
+      window.onYouTubeIframeAPIReady = () => { if (vivo) ponerVideo(); };
+      const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; s.onerror = () => { falla = true; notaMusical.remove(); };
+      document.head.appendChild(s);
+    }
   }
 
   // Tocar a la derecha avanza, a la izquierda regresa, dejar el dedo pausa
@@ -95,11 +130,12 @@ function abrirWrapped(w, alCerrar) {
     const b = e.target.closest("button,a");
     if (b) {
       if (b === salir) cerrar();
-      else if (b === notaMusical) musica.classList.toggle("ver");
-      else if (b.dataset.ir) ir(+b.dataset.ir);
+      else if (b === notaMusical) verMusica(!musicaVisible());
+      else if (b.dataset.ir) { if (b.dataset.ir === "1") sonar(); ir(+b.dataset.ir); }
       else if (b.hasAttribute("data-compartir")) compartir(b);
       return;
     }
+    if (musicaVisible() && !e.target.closest(".musica")) return verMusica(false);
     if (e.target.closest(".tarjetas,.musica") || Date.now() - bajo > 350) return;
     const r = marco.getBoundingClientRect();
     ir(actual + (actual && (e.clientX - r.left) < r.width * .3 ? -1 : 1));

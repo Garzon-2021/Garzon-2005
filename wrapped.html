@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1a0b26">
+<title>Nuestro wrapped</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link href="wrapped.css?v=3" rel="stylesheet">
+<style>body{margin:0;min-height:100vh;background:#1a0b26}</style>
+</head>
+<body>
+<!-- Página del wrapped (día 23). Se llega desde la cajita del calendario; la ✕ devuelve al calendario. -->
+<script>document.write('<script src="contenido.js?v=' + Date.now() + '"><\/script><script src="wrapped.js?v=' + Date.now() + '"><\/script>');</script>
+<script>
+  const dia = DIAS.find(d => d.tipo === "wrapped");
+  const volver = () => location.replace("index.html" + location.search);
+  const abierto = new Date() >= new Date(CONFIG.anio, 11, dia.dia) || new URLSearchParams(location.search).has("preview");
+  if (abierto) abrirWrapped(dia, volver); else volver();
+</script>
+</body>
+</html>

@@ -139,13 +139,14 @@ const DIAS = [
     texto: "Un recuerdito de cuando fuimos al Eje Cafetero, para mí el mejor viaje que hemos tenido juntos\nVamos por más aventuras de la manito" },
 
   // Día 23: "wrapped" de los dos, en historias a pantalla completa (se dibuja en wrapped.js)
-  { dia: 23, tipo: "wrapped", titulo: "Nuestra vida juntos",
+  { dia: 23, tipo: "wrapped", titulo: "El regalo del día de hoy es un wrapped",
+    boton: "Ir a nuestro wrapped",   // la cajita lleva a wrapped.html
     para: "Alison", de: "Santiago", anio: 2026,
     saludo: "Mi vida, te preparé este wrapped",
     desde: "2023-09-21",   // los días juntos se cuentan solos desde esta fecha
     horas: "aguantándome",
-    // Música de fondo: ella le da play en la primera pantalla y sigue sonando en las demás
-    musica: { spotify: "2kfGoV9a5dbSKCNmUWH2ZF", titulo: "Turning Page", aviso: "Dale play a la música y luego abre tu regalo" },
+    // Canción de fondo (video de YouTube): arranca cuando ella toca "Toca para abrir". El volumen va de 0 a 100.
+    musica: { youtube: "M-AMu_iAcf8", titulo: "Turning Page", volumen: 35 },
     portada: { titulo: "Nuestra vida juntos", foto: "fotos/dia23-portada.jpg", pie: "Alison y Santiago" },
     cifras: [
       { intro: "Primero…", n: 3100, texto: "besos (aprox.)" },
