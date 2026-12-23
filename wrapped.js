@@ -26,12 +26,12 @@ function abrirWrapped(w, alCerrar) {
     <div class="centro"><h3>días</h3><p class="nota" style="margin-top:2cqw">Son ${miles(dias * 24)} horas ${esc(w.horas)}</p></div>`);
   w.cifras.forEach((c, i) => pon(["c-amarillo", "c-morado", "c-naranja"][i % 3], 5, `${ESTRELLA(i % 3 === 1 ? "#fff3e6" : "#9152ff")}<div class="suave"><em>${esc(c.intro)}</em></div>
     <div class="medio"><div class="cifra" data-num="${c.n}">0</div>${RAYA}<div class="debajo">${palabras(c.texto, 5)}</div></div>`));
-  pon("c-rojo", 8, `<div class="centro suave"><em>Nuestra canción</em></div><div class="medio centro" style="gap:7cqw"><div class="disco">${CORAZON}</div>
+  if (w.cancion) pon("c-rojo", 8, `<div class="centro suave"><em>Nuestra canción</em></div><div class="medio centro" style="gap:7cqw"><div class="disco">${CORAZON}</div>
     <a class="bot" href="${esc(w.cancion.enlace)}" target="_blank" rel="noopener">▶ Escúchala</a></div>
     <div class="centro"><div class="suave"><em>${esc(w.cancion.titulo)}</em></div><p class="nota">${esc(w.cancion.artista)}</p></div>`);
   const M = w.momentos;
-  pon("c-rosa", 6, `${ESTRELLA("#ffdf4f")}<h3>Nuestros ${M.length}<br><em>momentos</em></h3><div class="medio"><ol>${M.map((m, i) => `<li class="entra" style="--i:${M.length - 1 - i}"><b>${i + 1}</b>${esc(m.titulo)}</li>`).join("")}</ol></div>`);
-  M.map((m, i) => [m, i]).reverse().forEach(([m, i]) => pon(["c-rosa", "c-naranja", "c-morado", "c-amarillo", "c-rojo", "c-morado"][i % 6], 5, `<div class="centro cifra">${i + 1}</div><div class="medio centro">${polaroid(m.foto, m.titulo + (m.mes ? " ·\u00a0" + m.mes : ""), i % 2 ? 5 : -4)}</div>`));
+  pon("c-rosa", 6, `${ESTRELLA("#ffdf4f")}<h3>Nuestros ${M.length}<br><em>momentos</em></h3><div class="medio"><ol>${M.map((m, i) => `<li class="entra" style="--i:${i}"><b>${i + 1}</b>${esc(m.titulo)}</li>`).join("")}</ol></div>`);
+  M.forEach((m, i) => pon(["c-morado", "c-amarillo", "c-rojo", "c-naranja", "c-morado", "c-rosa"][i % 6], 5, `<div class="centro cifra">${i + 1}</div><div class="medio centro">${polaroid(m.foto, m.titulo + (m.mes ? " ·\u00a0" + m.mes : ""), i % 2 ? 5 : -4)}</div>`));
   pon("c-naranja", 6, `<div class="centro suave"><em>Nuestro mes</em></div><div class="medio centro"><div class="grande">${esc(w.mes.nombre)}</div>${RAYA}</div><p class="nota centro">${palabras(w.mes.porque, 8)}</p>`);
   pon("c-morado", 5, `<div class="suave"><em>Somos…</em></div><h3>${palabras(w.somos.nombre)}</h3>
     <div class="medio centro"><svg viewBox="0 0 200 110" style="width:80cqw" fill="none" stroke="#1a0b26" stroke-width="5" stroke-linecap="round" aria-hidden="true"><circle cx="100" cy="55" r="46" fill="#fff3e6"/><circle cx="100" cy="55" r="28" fill="#ff6a1f"/><path d="M22 14v20c0 12 16 12 16 0V14M30 14v82M178 96V14c-14 8-16 28-12 40h12"/></svg></div>
@@ -40,7 +40,7 @@ function abrirWrapped(w, alCerrar) {
   pon("oscura", 6, `<h3>Para <em style="color:#ff78d2">${w.anio + 1}</em><br><em>quiero…</em></h3><div class="medio"><ul>${w.planes.map((p, i) => `<li class="entra" style="--i:${i}">${CORAZON}${esc(p)}</li>`).join("")}</ul></div>`);
   w.carta.forEach((t, i) => { const n = t.split(/\s+/).length;
     pon("c-rosa", Math.max(6, n * .42), `<div class="suave"><em>Una carta para ti</em></div><div class="medio"><div class="carta-w">${palabras(t)}</div></div>${w.carta.length > 1 ? `<p class="nota" style="opacity:.75">${i + 1} / ${w.carta.length}</p>` : ""}`); });
-  pon("oscura", 0, `<div class="centro"><h3>Y al final, <em style="color:#ff78d2;white-space:nowrap">5 tarjetas</em> para tus historias</h3></div><div class="tarjetas" data-tarjetas></div>
+  pon("oscura", 0, `<div class="centro"><h3>Y al final, <em style="color:#ff78d2;white-space:nowrap">${w.cancion ? 5 : 4} tarjetas</em> para tus historias</h3></div><div class="tarjetas" data-tarjetas></div>
     <div class="centro"><button class="bot" data-compartir>Compartir esta</button><br><button class="bot linea" data-ir="0">Verlo otra vez</button></div>`);
 
   // ---------- Armado ----------
@@ -145,8 +145,9 @@ function abrirWrapped(w, alCerrar) {
         x.fillStyle = AMARILLO; x.fillRect(-65, -296, 130, 44); txt(x, w.anio, 0, 240, 56, TINTA, 1, 0, 1); x.restore();
         corazon(x, 800, 780, 400, ROJO, CREMA); txt(x, miles(dias), 800, 806, 110, CREMA, 0, 0, 1); txt(x, "días juntos", 800, 1050, 52, CREMA, 0, 0, 1);
         const dos = w.cifras.slice(0, 2); dos.forEach((c, i) => { txt(x, miles(c.n), 96 + i * 470, 1270, 110, AMARILLO); txt(x, c.texto, 96 + i * 470, 1330, 42, CREMA); });
-        txt(x, "Nuestra canción", 96, 1470, 42, CREMA); txt(x, w.cancion.titulo, 96, 1550, 70, ROSA, 1, 440);
-        txt(x, "Somos", 566, 1470, 42, CREMA); txt(x, w.somos.nombre, 566, 1550, 76, ROSA, 1, 430); pie(x, CREMA);
+        [w.cancion ? ["Nuestra canción", w.cancion.titulo] : ["Nuestro mes", w.mes.nombre], ["Somos", w.somos.nombre]].forEach(([a, b], i) => {
+          txt(x, a, 96 + i * 470, 1470, 42, CREMA); txt(x, b, 96 + i * 470, 1550, 70, ROSA, 1, 440);
+        }); pie(x, CREMA);
       }),
       lienzo(AMARILLO, x => {
         txt(x, "Nuestro año", 96, 300, 140, TINTA); txt(x, "en cifras", 96, 430, 130, ROJO, 1);
@@ -159,7 +160,7 @@ function abrirWrapped(w, alCerrar) {
         x.stroke(new Path2D("M100 730v110c0 70 90 70 90 0V730M145 730v470M960 1200V730c-80 46-92 160-70 230h70"));
         txt(x, w.somos.texto, 96, 1450, 66, TINTA, 0, 880); pie(x);
       }),
-      lienzo(ROJO, x => {
+      w.cancion && lienzo(ROJO, x => {
         txt(x, "Nuestra canción", 540, 320, 130, CREMA, 1, 0, 1);
         for (let r = 370; r > 120; r -= 22) { x.beginPath(); x.arc(540, 850, r, 0, 7); x.fillStyle = r % 44 === 370 % 44 ? TINTA : "#32193f"; x.fill(); }
         corazon(x, 540, 850, 170, ROSA); const y = txt(x, w.cancion.titulo, 540, 1420, 130, CREMA, 1, 900, 1); txt(x, w.cancion.artista, 540, y - 40, 60, CREMA, 0, 0, 1); pie(x, ROJO);
@@ -168,7 +169,7 @@ function abrirWrapped(w, alCerrar) {
         txt(x, `Nuestros ${M.length}`, 96, 300, 150, TINTA); txt(x, "momentos", 96, 440, 140, TINTA, 1);
         const paso = Math.min(260, 1000 / M.length); let y = M.length > 4 ? 620 : M.length > 3 ? 660 : 760; M.forEach((m, i) => { txt(x, i + 1, 96, y + 20, M.length > 5 ? 120 : 150, ROJO); y = Math.max(y + paso, txt(x, m.titulo, 230, y, M.length > 5 ? 60 : M.length > 3 ? 68 : 76, TINTA, 0, 750) + paso * .4); }); pie(x);
       }),
-    ];
+    ].filter(Boolean);
   }
   async function ponerTarjetas(donde) {
     hechas = hechas || hacerTarjetas();
