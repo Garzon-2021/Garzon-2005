@@ -128,6 +128,9 @@ function abrirWrapped(w, alCerrar) {
     }
   }
 
+  // Las pantallas nunca se corren: si el navegador intenta desplazarlas, vuelven a su sitio (Safari viejo no conoce overflow:clip)
+  marco.addEventListener("scroll", () => { marco.scrollTop = 0; });
+
   // Tocar a la derecha avanza, a la izquierda regresa, dejar el dedo pausa
   let bajo = 0;
   const frenar = si => { pausa = si; raiz.classList.toggle("quieto", si); };

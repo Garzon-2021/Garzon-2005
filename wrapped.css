@@ -2,7 +2,7 @@
 .wrapped{--tinta:#1a0b26;--crema:#fff3e6;--rojo:#f0134d;position:fixed;inset:0;z-index:50;background:#0d0514;display:flex;align-items:center;justify-content:center;
   font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;color:var(--tinta);
   -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.wrapped .marco{position:relative;width:100%;height:100%;max-width:480px;overflow:hidden;container-type:size}
+.wrapped .marco{position:relative;width:100%;height:100%;max-width:480px;overflow:hidden;overflow:clip;container-type:size}
 .wrapped .pant{position:absolute;inset:0;box-sizing:border-box;display:flex;flex-direction:column;
   padding:calc(env(safe-area-inset-top) + 58px) 7cqw calc(env(safe-area-inset-bottom) + 46px);animation:wEntra .38s cubic-bezier(.2,.8,.2,1)}
 @keyframes wEntra{from{opacity:0;transform:scale(1.05)}}
@@ -51,7 +51,7 @@
 .wrapped .foto{aspect-ratio:1/1.05;background:#e9d9e4;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .wrapped .foto img{width:100%;height:100%;object-fit:cover;pointer-events:none}
 .wrapped .foto svg{width:30%;color:var(--rojo)}
-.wrapped .polaroid em{display:block;text-align:center;font-size:6cqw;line-height:1.1;margin-top:3cqw}
+.wrapped .polaroid em{display:block;text-wrap:balance;text-align:center;font-size:6cqw;line-height:1.1;margin-top:3cqw}
 .wrapped .corazon{position:relative;width:78cqw;display:grid;place-items:center;animation:wLate 1.1s ease-in-out infinite}
 .wrapped .corazon svg{width:100%;display:block;color:var(--rojo)}
 .wrapped .corazon b{position:absolute;font-size:19cqw;letter-spacing:-.05em;top:34%;color:var(--crema);font-variant-numeric:tabular-nums}

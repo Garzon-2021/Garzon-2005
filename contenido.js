@@ -154,11 +154,11 @@ const DIAS = [
       { intro: "Y además…", n: 6710, texto: "veces que te dije «te\u00a0amo»" },
     ],
     momentos: [   // salen en este orden, del 1 en adelante
-      { titulo: "Viajando por el Eje Cafetero", foto: "fotos/dia23-eje-cafetero.jpg" },
+      { titulo: "Viajando por el Eje Cafetero", mes: "julio", foto: "fotos/dia23-eje-cafetero.jpg" },
       { titulo: "Nuestra segunda noche de velitas", mes: "diciembre", foto: "fotos/dia23-velitas.jpg" },
       { titulo: "Tu primer cumpleaños juntos", mes: "marzo", foto: "fotos/dia23-cumple-ella.jpg" },
       { titulo: "Nuestro primer viaje", mes: "julio", foto: "fotos/dia23-viaje.jpg" },
-      { titulo: "Conociendo Villa de Leyva", foto: "fotos/dia23-villa-de-leyva.jpg" },
+      { titulo: "Conociendo Villa de Leyva", mes: "julio", foto: "fotos/dia23-villa-de-leyva.jpg" },
       { titulo: "El primer cumpleaños que me celebraste", mes: "septiembre", foto: "fotos/dia23-cumple-el.jpg" },
     ],
     mes: { nombre: "marzo", porque: "Porque es tu cumpleaños, y nada me hace más feliz que darte detallitos." },
