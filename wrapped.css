@@ -31,7 +31,7 @@
 .wrapped .debajo{font-size:7.4cqw;line-height:1.1}
 .wrapped .estrella{position:absolute;right:8cqw;top:calc(env(safe-area-inset-top) + 74px);width:13cqw;animation:wGira 7s linear infinite}
 @keyframes wGira{to{transform:rotate(360deg)}}
-.wrapped .p{display:inline-block;opacity:0;animation:wSube .45s calc(var(--i)*70ms + .1s) cubic-bezier(.2,.8,.2,1) forwards}
+.wrapped .p{display:inline-block;white-space:nowrap;opacity:0;animation:wSube .45s calc(var(--i)*70ms + .1s) cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes wSube{from{opacity:0;transform:translateY(.5em)}to{opacity:1;transform:none}}
 .wrapped .polaroid{position:relative;box-sizing:border-box;width:min(70cqw,46cqh);background:#fffaf3;padding:3.4cqw 3.4cqw 4cqw;box-shadow:0 14px 34px rgba(26,11,38,.35);color:var(--tinta);
   transform:rotate(var(--g,-4deg));animation:wCae .6s .15s cubic-bezier(.2,1.3,.4,1) backwards}

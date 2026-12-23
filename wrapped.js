@@ -8,7 +8,7 @@ function abrirWrapped(w, alCerrar) {
   const CORAZON = `<svg viewBox="0 0 100 92" aria-hidden="true"><path fill="currentColor" d="${TRAZO}"/></svg>`;
   const RAYA = '<svg class="raya" viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 10C40 1 70 3 105 8s60 6 92-3"/></svg>';
   const ESTRELLA = c => `<svg class="estrella" viewBox="0 0 40 40" aria-hidden="true"><path fill="${c}" stroke="#1a0b26" stroke-width="2" stroke-linejoin="round" d="M20 2c2 12 6 16 18 18-12 2-16 6-18 18-2-12-6-16-18-18C14 18 18 14 20 2z"/></svg>`;
-  const palabras = (t, desde) => esc(t).split(/\s+/).map((p, i) => `<span class="p" style="--i:${i + (desde || 0)}">${p}</span>`).join(" ");
+  const palabras = (t, desde) => esc(t).split(/ +/).map((p, i) => `<span class="p" style="--i:${i + (desde || 0)}">${p}</span>`).join(" ");
 
   // Días juntos, contados desde la fecha de contenido.js hasta hoy
   const [fa, fm, fd] = w.desde.split("-").map(Number), hoy = new Date();
