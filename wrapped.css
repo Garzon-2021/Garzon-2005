@@ -3,10 +3,12 @@
   font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;color:var(--tinta);
   -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .wrapped .marco{position:relative;width:100%;height:100%;max-width:480px;overflow:hidden;container-type:size}
-@media (min-width:520px){.wrapped .marco{height:min(94vh,900px);width:auto;aspect-ratio:9/17;border-radius:28px}}
 .wrapped .pant{position:absolute;inset:0;box-sizing:border-box;display:flex;flex-direction:column;
-  padding:calc(env(safe-area-inset-top) + 58px) 7cqw calc(env(safe-area-inset-bottom) + 34px);animation:wEntra .38s cubic-bezier(.2,.8,.2,1)}
+  padding:calc(env(safe-area-inset-top) + 58px) 7cqw calc(env(safe-area-inset-bottom) + 46px);animation:wEntra .38s cubic-bezier(.2,.8,.2,1)}
 @keyframes wEntra{from{opacity:0;transform:scale(1.05)}}
+.wrapped .seguir{position:absolute;z-index:2;right:7cqw;bottom:calc(env(safe-area-inset-bottom) + 12px);font-size:14px;font-weight:600;letter-spacing:0;pointer-events:none}
+.wrapped .seguir.clara{color:var(--crema)}
+.wrapped .seguir[hidden]{display:none}
 .wrapped .oscura{background:var(--tinta);color:var(--crema)}
 .wrapped .c-rojo{background:var(--rojo)}.wrapped .c-rosa{background:#ff78d2}.wrapped .c-amarillo{background:#ffdf4f}
 .wrapped .c-morado{background:#9152ff}.wrapped .c-naranja{background:#ff6a1f}
