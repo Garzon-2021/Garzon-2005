@@ -151,10 +151,11 @@ const DIAS = [
       { intro: "Y además…", n: 6710, texto: "veces que te dije «te\u00a0amo»" },
     ],
     cancion: { titulo: "Alguien como tú", artista: "Jósean Log", enlace: "https://open.spotify.com/track/2qXwXciJwW4Qdg7KDesOCQ" },
-    momentos: [   // del 1 al 3; se muestran de atrás para adelante
+    momentos: [   // en orden, del 1 en adelante; se muestran de atrás para adelante
       { titulo: "El primer cumpleaños que me celebraste", mes: "septiembre", foto: "fotos/dia23-cumple-el.jpg" },
       { titulo: "Nuestro primer viaje", mes: "julio", foto: "fotos/dia23-viaje.jpg" },
       { titulo: "Tu primer cumpleaños juntos", mes: "marzo", foto: "fotos/dia23-cumple-ella.jpg" },
+      { titulo: "Nuestra segunda noche de velitas", mes: "diciembre", foto: "fotos/dia23-velitas.jpg" },
     ],
     mes: { nombre: "marzo", porque: "Porque es tu cumpleaños, y nada me hace más feliz que darte detallitos." },
     somos: { nombre: "los foodies", texto: "Nuestra relación se mide en restaurantes probados." },

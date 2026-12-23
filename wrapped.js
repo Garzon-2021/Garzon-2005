@@ -31,7 +31,7 @@ function abrirWrapped(w, alCerrar) {
     <div class="centro"><div class="suave"><em>${esc(w.cancion.titulo)}</em></div><p class="nota">${esc(w.cancion.artista)}</p></div>`);
   const M = w.momentos;
   pon("c-rosa", 6, `${ESTRELLA("#ffdf4f")}<h3>Nuestros ${M.length}<br><em>momentos</em></h3><div class="medio"><ol>${M.map((m, i) => `<li class="entra" style="--i:${M.length - 1 - i}"><b>${i + 1}</b>${esc(m.titulo)}</li>`).join("")}</ol></div>`);
-  M.map((m, i) => [m, i]).reverse().forEach(([m, i]) => pon(["c-rosa", "c-naranja", "c-morado"][i % 3], 5, `<div class="centro cifra">${i + 1}</div><div class="medio centro">${polaroid(m.foto, m.titulo + (m.mes ? " ·\u00a0" + m.mes : ""), i % 2 ? 5 : -4)}</div>`));
+  M.map((m, i) => [m, i]).reverse().forEach(([m, i]) => pon(["c-rosa", "c-naranja", "c-morado", "c-amarillo"][i % 4], 5, `<div class="centro cifra">${i + 1}</div><div class="medio centro">${polaroid(m.foto, m.titulo + (m.mes ? " ·\u00a0" + m.mes : ""), i % 2 ? 5 : -4)}</div>`));
   pon("c-naranja", 6, `<div class="centro suave"><em>Nuestro mes</em></div><div class="medio centro"><div class="grande">${esc(w.mes.nombre)}</div>${RAYA}</div><p class="nota centro">${palabras(w.mes.porque, 8)}</p>`);
   pon("c-morado", 5, `<div class="suave"><em>Somos…</em></div><h3>${palabras(w.somos.nombre)}</h3>
     <div class="medio centro"><svg viewBox="0 0 200 110" style="width:80cqw" fill="none" stroke="#1a0b26" stroke-width="5" stroke-linecap="round" aria-hidden="true"><circle cx="100" cy="55" r="46" fill="#fff3e6"/><circle cx="100" cy="55" r="28" fill="#ff6a1f"/><path d="M22 14v20c0 12 16 12 16 0V14M30 14v82M178 96V14c-14 8-16 28-12 40h12"/></svg></div>
@@ -166,7 +166,7 @@ function abrirWrapped(w, alCerrar) {
       }),
       lienzo(ROSA, x => {
         txt(x, `Nuestros ${M.length}`, 96, 300, 150, TINTA); txt(x, "momentos", 96, 440, 140, TINTA, 1);
-        let y = 760; M.forEach((m, i) => { txt(x, i + 1, 96, y + 20, 150, ROJO); y = Math.max(y + 260, txt(x, m.titulo, 230, y, 76, TINTA, 0, 750) + 130); }); pie(x);
+        const paso = Math.min(260, 1000 / M.length); let y = M.length > 3 ? 660 : 760; M.forEach((m, i) => { txt(x, i + 1, 96, y + 20, 150, ROJO); y = Math.max(y + paso, txt(x, m.titulo, 230, y, M.length > 3 ? 68 : 76, TINTA, 0, 750) + paso / 2); }); pie(x);
       }),
     ];
   }

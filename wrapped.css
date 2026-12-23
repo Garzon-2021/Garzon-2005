@@ -54,7 +54,7 @@
 .wrapped .bot.linea{background:none;color:var(--crema);text-decoration:underline;text-underline-offset:4px;font-weight:600}
 .wrapped ol,.wrapped ul{list-style:none;margin:0;padding:0;display:grid;gap:5cqw}
 .wrapped ol li{display:flex;gap:4cqw;font-size:6.6cqw;line-height:1.12}
-.wrapped ol b{font-size:10cqw;line-height:.8;width:7cqw}
+.wrapped ol b{font-size:10cqw;line-height:.8;width:7cqw;flex:none}
 .wrapped ul li{display:flex;gap:3.4cqw;align-items:center;font-size:7.2cqw;line-height:1.1}
 .wrapped ul svg{flex:none;width:7cqw;color:var(--rojo)}
 .wrapped .entra{opacity:0;animation:wSube .5s calc(var(--i)*420ms + .5s) cubic-bezier(.2,.8,.2,1) forwards}
