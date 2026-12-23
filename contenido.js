@@ -141,6 +141,7 @@ const DIAS = [
   // Día 23: "wrapped" de los dos, en historias a pantalla completa (se dibuja en wrapped.js)
   { dia: 23, tipo: "wrapped", titulo: "Nuestra vida juntos",
     para: "Alison", de: "Santiago", anio: 2026,
+    saludo: "Mi vida, te preparé este wrapped",
     desde: "2023-09-21",   // los días juntos se cuentan solos desde esta fecha
     horas: "aguantándome",
     portada: { titulo: "Nuestra vida juntos", foto: "fotos/dia23-portada.jpg", pie: "Alison y Santiago" },
@@ -161,6 +162,7 @@ const DIAS = [
       { premio: "Premio a quien tarda más en arreglarse", gana: "Alison" },
       { premio: "Premio a quien se enoja con hambre", gana: "Alison" },
       { premio: "Premio a quien se duerme en las pelis", gana: "Los dos" },
+      { premio: "Premio a quien duerme más", gana: "Santiago" },
     ],
     planes: ["Subir un nevado", "Ir a cenar en la noche", "Ir a un barcito bonito"],
     carta: [
