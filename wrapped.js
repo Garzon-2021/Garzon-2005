@@ -21,7 +21,7 @@ function abrirWrapped(w, alCerrar) {
   pon("oscura", 0, `<div class="centro"><h3>${palabras(`${w.para}, ${w.de} te preparó algo`)}</h3></div>
     <div class="medio centro"><svg class="sobre" viewBox="0 0 200 150" aria-hidden="true"><rect x="5" y="8" width="190" height="122" rx="12" fill="#fff3e6" stroke="#ff78d2" stroke-width="6"/><path d="M8 14l92 68 92-68" fill="none" stroke="#ff78d2" stroke-width="6" stroke-linejoin="round"/><path transform="translate(66 78) scale(.68)" fill="#f0134d" stroke="#fff3e6" stroke-width="5" d="${TRAZO}"/></svg></div>
     <div class="centro"><button class="bot rojo" data-ir="1">Toca para abrir</button></div>`);
-  pon("c-rojo", 5, `<div class="centro"><h3>${palabras("Mi año contigo")}</h3></div><div class="medio centro">${polaroid(w.portada.foto, w.portada.pie, -4)}</div><div class="centro grande">${w.anio}</div>`);
+  pon("c-rojo", 5, `<div class="centro"><h3>${palabras(w.portada.titulo)}</h3></div><div class="medio centro">${polaroid(w.portada.foto, w.portada.pie, -4)}</div><div class="centro grande">${w.anio}</div>`);
   pon("c-rosa", 6, `<div class="centro suave"><em>Hemos pasado</em></div><div class="medio centro"><div class="corazon">${CORAZON}<b data-num="${dias}">0</b></div></div>
     <div class="centro"><h3>días</h3><p class="nota" style="margin-top:2cqw">Son ${miles(dias * 24)} horas ${esc(w.horas)}</p></div>`);
   w.cifras.forEach((c, i) => pon(["c-amarillo", "c-morado", "c-naranja"][i % 3], 5, `${ESTRELLA(i % 3 === 1 ? "#fff3e6" : "#9152ff")}<div class="suave"><em>${esc(c.intro)}</em></div>

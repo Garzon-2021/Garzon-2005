@@ -139,11 +139,11 @@ const DIAS = [
     texto: "Un recuerdito de cuando fuimos al Eje Cafetero, para mí el mejor viaje que hemos tenido juntos\nVamos por más aventuras de la manito" },
 
   // Día 23: "wrapped" de los dos, en historias a pantalla completa (se dibuja en wrapped.js)
-  { dia: 23, tipo: "wrapped", titulo: "Mi año contigo",
+  { dia: 23, tipo: "wrapped", titulo: "Nuestra vida juntos",
     para: "Alison", de: "Santiago", anio: 2026,
     desde: "2023-09-21",   // los días juntos se cuentan solos desde esta fecha
     horas: "aguantándome",
-    portada: { foto: "", pie: "Tu primer cumpleaños juntos" },
+    portada: { titulo: "Nuestra vida juntos", foto: "fotos/dia23-portada.jpg", pie: "Alison y Santiago" },
     cifras: [
       { intro: "Primero…", n: 3100, texto: "besos (aprox.)" },
       { intro: "Y también…", n: 5120, texto: "minutos en llamadas" },
@@ -151,9 +151,9 @@ const DIAS = [
     ],
     cancion: { titulo: "Alguien como tú", artista: "Jósean Log", enlace: "https://open.spotify.com/track/2qXwXciJwW4Qdg7KDesOCQ" },
     momentos: [   // del 1 al 3; se muestran de atrás para adelante
-      { titulo: "Tu primer cumpleaños juntos", mes: "marzo", foto: "" },
-      { titulo: "Nuestro primer viaje", mes: "julio", foto: "" },
-      { titulo: "El primer cumpleaños que me celebraste", mes: "septiembre", foto: "" },
+      { titulo: "El primer cumpleaños que me celebraste", mes: "septiembre", foto: "fotos/dia23-cumple-el.jpg" },
+      { titulo: "Nuestro primer viaje", mes: "julio", foto: "fotos/dia23-viaje.jpg" },
+      { titulo: "Tu primer cumpleaños juntos", mes: "marzo", foto: "fotos/dia23-cumple-ella.jpg" },
     ],
     mes: { nombre: "marzo", porque: "Porque es tu cumpleaños, y nada me hace más feliz que darte detallitos." },
     somos: { nombre: "los foodies", texto: "Nuestra relación se mide en restaurantes probados." },
