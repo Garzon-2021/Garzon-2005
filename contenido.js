@@ -157,6 +157,7 @@ const DIAS = [
       { titulo: "Tu primer cumpleaños juntos", mes: "marzo", foto: "fotos/dia23-cumple-ella.jpg" },
       { titulo: "Nuestra segunda noche de velitas", mes: "diciembre", foto: "fotos/dia23-velitas.jpg" },
       { titulo: "Conociendo Villa de Leyva", foto: "fotos/dia23-villa-de-leyva.jpg" },
+      { titulo: "Viajando por el Eje Cafetero", foto: "fotos/dia23-eje-cafetero.jpg" },
     ],
     mes: { nombre: "marzo", porque: "Porque es tu cumpleaños, y nada me hace más feliz que darte detallitos." },
     somos: { nombre: "los foodies", texto: "Nuestra relación se mide en restaurantes probados." },
