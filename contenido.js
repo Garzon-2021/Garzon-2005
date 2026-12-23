@@ -138,28 +138,35 @@ const DIAS = [
     imagen: "fotos/dia22.jpg",
     texto: "Un recuerdito de cuando fuimos al Eje Cafetero, para mí el mejor viaje que hemos tenido juntos\nVamos por más aventuras de la manito" },
 
-  // Día 23: ramo en 3D hecho de letras (se dibuja en ramo.js). "palabras" son las letras que forman cada parte.
-  { dia: 23, tipo: "ramo", titulo: "Un ramo para siempre", etiqueta: "Flores",
-    palabras: { papel: "te_amo[]-", cinta: "tu_y_yo()", rosa: "mi_niña()", lirio: "lirio()flor()", mariposa: "morpho{}" },
-    codigo: [
-      "# un ramo para mi niña",
-      "from corazon import amor",
-      "",
-      "ramo = Ramo(para=\"mi niña\")",
-      "ramo.papel(color=\"rosado\")",
-      "ramo.cinta(color=\"blanco\")",
-      "",
-      "for rosa in range(13):",
-      "    ramo.poner(rosa, con=amor)",
-      "for lirio in range(12):",
-      "    ramo.poner(lirio, con=amor)",
-      "",
-      "ramo.mariposas(3, \"azules\")",
-      "ramo.se_marchita = \"nunca\"",
-      "ramo.entregar()",
-      "print(\"Te amo, mi niña\")",
+  // Día 23: "wrapped" de los dos, en historias a pantalla completa (se dibuja en wrapped.js)
+  { dia: 23, tipo: "wrapped", titulo: "Mi año contigo",
+    para: "Alison", de: "Santiago", anio: 2026,
+    desde: "2023-09-21",   // los días juntos se cuentan solos desde esta fecha
+    horas: "aguantándome",
+    portada: { foto: "", pie: "Tu primer cumpleaños juntos" },
+    cifras: [
+      { intro: "Primero…", n: 3100, texto: "besos (aprox.)" },
+      { intro: "Y también…", n: 5120, texto: "minutos en llamadas" },
+      { intro: "Y además…", n: 6710, texto: "veces que te dije «te\u00a0amo»" },
     ],
-    texto: "Unas flores digitales para ti, de las que nunca se marchitan.\n\nGíralas con el dedo 💐" },
+    cancion: { titulo: "Alguien como tú", artista: "Jósean Log", enlace: "https://open.spotify.com/track/2qXwXciJwW4Qdg7KDesOCQ" },
+    momentos: [   // del 1 al 3; se muestran de atrás para adelante
+      { titulo: "Tu primer cumpleaños juntos", mes: "marzo", foto: "" },
+      { titulo: "Nuestro primer viaje", mes: "julio", foto: "" },
+      { titulo: "El primer cumpleaños que me celebraste", mes: "septiembre", foto: "" },
+    ],
+    mes: { nombre: "marzo", porque: "Porque es tu cumpleaños, y nada me hace más feliz que darte detallitos." },
+    somos: { nombre: "los foodies", texto: "Nuestra relación se mide en restaurantes probados." },
+    premios: [
+      { premio: "Premio a quien tarda más en arreglarse", gana: "Alison" },
+      { premio: "Premio a quien se enoja con hambre", gana: "Alison" },
+      { premio: "Premio a quien se duerme en las pelis", gana: "Los dos" },
+    ],
+    planes: ["Subir un nevado", "Ir a cenar en la noche", "Ir a un barcito bonito"],
+    carta: [
+      "La verdad no sé cómo agradecerte por tan linda compañía que me haces, eres lo mejor que la vida me ha dado, y espero seguir contigo por muchos años más.",
+      "Lo siento por todas las peleas que hemos tenido y los malentendidos que no hemos sabido resolver, solo quiero decirte que te amo con toda mi alma.",
+    ] },
 
   { dia: 24, tipo: "carta", titulo: "Feliz Navidad, mi amor ❤️",
     texto: "Llegamos al último día.\n\nEspero que cada puertita te haya sacado una sonrisa, porque tú me sacas mil todos los días.\n\nTe amo más de lo que cabe en 24 cartitas.\n\nFeliz Navidad." },
