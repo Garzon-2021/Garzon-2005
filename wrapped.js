@@ -17,40 +17,40 @@ function abrirWrapped(w, alCerrar) {
 
   // ---------- Pantallas ----------
   const P = [];
-  const pon = (color, seg, html, extra) => P.push(Object.assign({ color, seg, html }, extra));
-  pon("oscura", 0, `<div class="centro"><h3>${palabras(w.saludo)}</h3></div>
+  const pon = (color, html) => P.push({ color, html });
+  pon("oscura", `<div class="centro"><h3>${palabras(w.saludo)}</h3></div>
     <div class="medio centro"><svg class="sobre" viewBox="0 0 200 150" aria-hidden="true"><rect x="5" y="8" width="190" height="122" rx="12" fill="#fff3e6" stroke="#ff78d2" stroke-width="6"/><path d="M8 14l92 68 92-68" fill="none" stroke="#ff78d2" stroke-width="6" stroke-linejoin="round"/><path transform="translate(66 78) scale(.68)" fill="#f0134d" stroke="#fff3e6" stroke-width="5" d="${TRAZO}"/></svg></div>
     <div class="centro"><button class="bot rojo" data-ir="1">Toca para abrir</button></div>`);
-  pon("c-rojo", 5, `<div class="centro"><h3>${palabras(w.portada.titulo)}</h3></div><div class="medio centro">${polaroid(w.portada.foto, w.portada.pie, -4)}</div><div class="centro grande">${w.anio}</div>`);
-  pon("c-rosa", 6, `<div class="centro suave"><em>Hemos pasado</em></div><div class="medio centro"><div class="corazon">${CORAZON}<b data-num="${dias}">0</b></div></div>
+  pon("c-rojo", `<div class="centro"><h3>${palabras(w.portada.titulo)}</h3></div><div class="medio centro">${polaroid(w.portada.foto, w.portada.pie, -4)}</div><div class="centro grande">${w.anio}</div>`);
+  pon("c-rosa", `<div class="centro suave"><em>Hemos pasado</em></div><div class="medio centro"><div class="corazon">${CORAZON}<b data-num="${dias}">0</b></div></div>
     <div class="centro"><h3>días</h3><p class="nota" style="margin-top:2cqw">Son ${miles(dias * 24)} horas ${esc(w.horas)}</p></div>`);
-  w.cifras.forEach((c, i) => pon(["c-amarillo", "c-morado", "c-naranja"][i % 3], 5, `${ESTRELLA(i % 3 === 1 ? "#fff3e6" : "#9152ff")}<div class="suave"><em>${esc(c.intro)}</em></div>
+  w.cifras.forEach((c, i) => pon(["c-amarillo", "c-morado", "c-naranja"][i % 3], `${ESTRELLA(i % 3 === 1 ? "#fff3e6" : "#9152ff")}<div class="suave"><em>${esc(c.intro)}</em></div>
     <div class="medio"><div class="cifra" data-num="${c.n}">0</div>${RAYA}<div class="debajo">${palabras(c.texto, 5)}</div></div>`));
-  if (w.cancion) pon("c-rojo", 8, `<div class="centro suave"><em>Nuestra canción</em></div><div class="medio centro" style="gap:7cqw"><div class="disco">${CORAZON}</div>
+  if (w.cancion) pon("c-rojo", `<div class="centro suave"><em>Nuestra canción</em></div><div class="medio centro" style="gap:7cqw"><div class="disco">${CORAZON}</div>
     <a class="bot" href="${esc(w.cancion.enlace)}" target="_blank" rel="noopener">▶ Escúchala</a></div>
     <div class="centro"><div class="suave"><em>${esc(w.cancion.titulo)}</em></div><p class="nota">${esc(w.cancion.artista)}</p></div>`);
   const M = w.momentos;
-  pon("c-rosa", 6, `${ESTRELLA("#ffdf4f")}<h3>Nuestros ${M.length}<br><em>momentos</em></h3><div class="medio"><ol>${M.map((m, i) => `<li class="entra" style="--i:${i}"><b>${i + 1}</b>${esc(m.titulo)}</li>`).join("")}</ol></div>`);
-  M.forEach((m, i) => pon(["c-morado", "c-amarillo", "c-rojo", "c-naranja", "c-morado", "c-rosa"][i % 6], 5, `<div class="centro cifra">${i + 1}</div><div class="medio centro">${polaroid(m.foto, m.titulo + (m.mes ? " ·\u00a0" + m.mes : ""), i % 2 ? 5 : -4)}</div>`));
-  pon("c-naranja", 6, `<div class="centro suave"><em>Nuestro mes</em></div><div class="medio centro"><div class="grande">${esc(w.mes.nombre)}</div>${RAYA}</div><p class="nota centro">${palabras(w.mes.porque, 8)}</p>`);
-  pon("c-morado", 5, `<div class="suave"><em>Somos…</em></div><h3>${palabras(w.somos.nombre)}</h3>
+  pon("c-rosa", `${ESTRELLA("#ffdf4f")}<h3>Nuestros ${M.length}<br><em>momentos</em></h3><div class="medio"><ol>${M.map((m, i) => `<li class="entra" style="--i:${i}"><b>${i + 1}</b>${esc(m.titulo)}</li>`).join("")}</ol></div>`);
+  M.forEach((m, i) => pon(["c-morado", "c-amarillo", "c-rojo", "c-naranja", "c-morado", "c-rosa"][i % 6], `<div class="centro cifra">${i + 1}</div><div class="medio centro">${polaroid(m.foto, m.titulo + (m.mes ? " ·\u00a0" + m.mes : ""), i % 2 ? 5 : -4)}</div>`));
+  pon("c-naranja", `<div class="centro suave"><em>Nuestro mes</em></div><div class="medio centro"><div class="grande">${esc(w.mes.nombre)}</div>${RAYA}</div><p class="nota centro">${palabras(w.mes.porque, 8)}</p>`);
+  pon("c-morado", `<div class="suave"><em>Somos…</em></div><h3>${palabras(w.somos.nombre)}</h3>
     <div class="medio centro"><svg viewBox="0 0 200 110" style="width:80cqw" fill="none" stroke="#1a0b26" stroke-width="5" stroke-linecap="round" aria-hidden="true"><circle cx="100" cy="55" r="46" fill="#fff3e6"/><circle cx="100" cy="55" r="28" fill="#ff6a1f"/><path d="M22 14v20c0 12 16 12 16 0V14M30 14v82M178 96V14c-14 8-16 28-12 40h12"/></svg></div>
     <p class="nota">${esc(w.somos.texto)}</p>`);
-  pon("c-amarillo", 7, `<h3>Premios<br><em style="color:var(--rojo)">del año</em></h3><div class="medio">${w.premios.map((p, i) => `<div class="premio entra" style="--i:${i}"><p class="nota">${esc(p.premio)}</p><span>${esc(p.gana)}<svg class="ovalo" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M60 3C20 1 2 10 2 20c0 12 24 17 50 17s46-6 46-18C98 8 76 2 44 4"/></svg></span></div>`).join("")}</div>`);
-  pon("oscura", 6, `<h3>Para <em style="color:#ff78d2">${w.anio + 1}</em><br><em>quiero…</em></h3><div class="medio"><ul>${w.planes.map((p, i) => `<li class="entra" style="--i:${i}">${CORAZON}${esc(p)}</li>`).join("")}</ul></div>`);
-  w.carta.forEach((t, i) => { const n = t.split(/\s+/).length;
-    pon("c-rosa", Math.max(6, n * .42), `<div class="suave"><em>Una carta para ti</em></div><div class="medio"><div class="carta-w">${palabras(t)}</div></div>${w.carta.length > 1 ? `<p class="nota" style="opacity:.75">${i + 1} / ${w.carta.length}</p>` : ""}`); });
-  pon("oscura", 0, `<div class="centro"><h3>Y al final, <em style="color:#ff78d2;white-space:nowrap">${w.cancion ? 5 : 4} tarjetas</em> para tus historias</h3></div><div class="tarjetas" data-tarjetas></div>
+  pon("c-amarillo", `<h3>Premios<br><em style="color:var(--rojo)">del año</em></h3><div class="medio">${w.premios.map((p, i) => `<div class="premio entra" style="--i:${i}"><p class="nota">${esc(p.premio)}</p><span>${esc(p.gana)}<svg class="ovalo" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M60 3C20 1 2 10 2 20c0 12 24 17 50 17s46-6 46-18C98 8 76 2 44 4"/></svg></span></div>`).join("")}</div>`);
+  pon("oscura", `<h3>Para <em style="color:#ff78d2">${w.anio + 1}</em><br><em>quiero…</em></h3><div class="medio"><ul>${w.planes.map((p, i) => `<li class="entra" style="--i:${i}">${CORAZON}${esc(p)}</li>`).join("")}</ul></div>`);
+  w.carta.forEach((t, i) => {
+    pon("c-rosa", `<div class="suave"><em>Una carta para ti</em></div><div class="medio"><div class="carta-w">${palabras(t)}</div></div>${w.carta.length > 1 ? `<p class="nota" style="opacity:.75">${i + 1} / ${w.carta.length}</p>` : ""}`); });
+  pon("oscura", `<div class="centro"><h3>Y al final, <em style="color:#ff78d2;white-space:nowrap">${w.cancion ? 5 : 4} tarjetas</em> para tus historias</h3></div><div class="tarjetas" data-tarjetas></div>
     <div class="centro"><button class="bot" data-compartir>Compartir esta</button><br><button class="bot linea" data-ir="0">Verlo otra vez</button></div>`);
 
   // ---------- Armado ----------
   const raiz = document.createElement("div");
   raiz.className = "wrapped"; raiz.setAttribute("role", "dialog"); raiz.setAttribute("aria-modal", "true"); raiz.setAttribute("aria-label", "Nuestro año");
-  raiz.innerHTML = `<div class="marco"><div class="barras">${P.slice(1).map(() => "<i></i>").join("")}</div><button class="salir" aria-label="Cerrar">×</button>${w.musica ? `<button class="nota-musical" aria-label="Mostrar u ocultar la música" hidden>♪</button>
+  raiz.innerHTML = `<div class="marco"><div class="barras">${P.slice(1).map(() => "<i></i>").join("")}</div><button class="salir" aria-label="Cerrar">×</button><span class="seguir" hidden>Toca para seguir →</span>${w.musica ? `<button class="nota-musical" aria-label="Mostrar u ocultar la música" hidden>♪</button>
     <div class="musica" inert><p>Toca ▶ para que suene nuestra canción</p><div class="video"><div></div></div></div>` : ""}</div>`;
   document.body.appendChild(raiz);
   const antesScroll = document.body.style.overflow; document.body.style.overflow = "hidden";
-  const marco = raiz.firstChild, barras = marco.querySelector(".barras"), rayas = barras.children, salir = marco.querySelector(".salir");
+  const marco = raiz.firstChild, barras = marco.querySelector(".barras"), rayas = barras.children, salir = marco.querySelector(".salir"), seguir = marco.querySelector(".seguir");
   const musica = marco.querySelector(".musica"), notaMusical = marco.querySelector(".nota-musical");
   let actual = -1, t = 0, pausa = false, ant = null, vivo = true, pant = null;
   [w.portada.foto].concat(M.map(m => m.foto)).filter(Boolean).forEach(f => { new Image().src = f; });
@@ -66,8 +66,13 @@ function abrirWrapped(w, alCerrar) {
     const clara = P[n].color === "oscura";
     barras.classList.toggle("clara", clara); salir.classList.toggle("clara", clara);
     barras.style.visibility = n ? "" : "hidden";
+    // El color llega a toda la pantalla, también detrás de las barras del navegador
+    const fondo = getComputedStyle(pant).backgroundColor, tema = document.querySelector('meta[name="theme-color"]');
+    raiz.style.background = document.documentElement.style.background = document.body.style.background = fondo;
+    if (tema) tema.content = fondo;
+    seguir.hidden = !n || n === P.length - 1; seguir.classList.toggle("clara", clara);
     if (musica) { notaMusical.hidden = !n; notaMusical.classList.toggle("clara", clara); }
-    for (let i = 0; i < rayas.length; i++) rayas[i].style.setProperty("--p", i < n - 1 || !P[n].seg ? 1 : 0);
+    for (let i = 0; i < rayas.length; i++) rayas[i].style.setProperty("--p", i < n ? 1 : 0);
     pant.querySelectorAll("img").forEach(im => { im.onerror = () => { im.parentNode.innerHTML = CORAZON; }; });
     pant.querySelectorAll("[data-num]").forEach(e => { e.textContent = calmado ? miles(e.dataset.num) : "0"; });
     if (pant.querySelector("[data-tarjetas]")) ponerTarjetas(pant);
@@ -79,10 +84,12 @@ function abrirWrapped(w, alCerrar) {
     if (pausa || musicaVisible()) return;
     t += dt;
     if (!calmado) pant.querySelectorAll("[data-num]").forEach(e => { const k = Math.min(1, t / 1.8); e.textContent = miles(e.dataset.num * (1 - Math.pow(1 - k, 4))); });
-    const seg = P[actual].seg;
-    if (!seg) return;
-    rayas[actual - 1].style.setProperty("--p", Math.min(1, t / seg));
-    if (t >= seg && !calmado) ir(actual + 1);
+  }
+
+  // Donde el navegador lo permite (Android, iPad, computador) esconde también sus barras; en iPhone Safari no deja
+  function pantallaCompleta() {
+    const h = document.documentElement;
+    if (h.requestFullscreen && !document.fullscreenElement) h.requestFullscreen().catch(() => {});
   }
 
   // ---------- Canción de fondo (YouTube) ----------
@@ -131,7 +138,7 @@ function abrirWrapped(w, alCerrar) {
     if (b) {
       if (b === salir) cerrar();
       else if (b === notaMusical) verMusica(!musicaVisible());
-      else if (b.dataset.ir) { if (b.dataset.ir === "1") sonar(); ir(+b.dataset.ir); }
+      else if (b.dataset.ir) { if (b.dataset.ir === "1") { sonar(); pantallaCompleta(); } ir(+b.dataset.ir); }
       else if (b.hasAttribute("data-compartir")) compartir(b);
       return;
     }
@@ -152,6 +159,8 @@ function abrirWrapped(w, alCerrar) {
   function cerrar() {
     if (!vivo) return;
     vivo = false; raiz.remove(); document.body.style.overflow = antesScroll;
+    document.documentElement.style.background = document.body.style.background = "";
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     document.removeEventListener("keydown", tecla, true); document.removeEventListener("visibilitychange", oculto);
     if (alCerrar) alCerrar();
   }
