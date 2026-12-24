@@ -195,5 +195,6 @@ const DIAS = [
       "fotos/dia25-regalo-4.webp",
       "fotos/dia25-regalo-5.webp",
       "fotos/dia25-regalo-6.webp",
-    ] },
+    ],
+    final: "Yo también te puedo ayudar a saber cuál tienes que abrir" },
 ];

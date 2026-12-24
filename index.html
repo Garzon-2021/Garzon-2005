@@ -99,6 +99,7 @@
   .regalos b{position:absolute;top:8px;left:8px;width:34px;height:34px;border-radius:50%;background:var(--door2);color:var(--gold);
              font-family:"Dancing Script",cursive;font-size:1.45rem;line-height:34px;text-align:center}
   .carta .regalos img{display:block;height:auto;margin:0;border-radius:0;box-shadow:none}
+  .final{font-family:"Dancing Script",cursive;font-size:1.55rem;line-height:1.3;text-align:center;color:var(--door2);margin:20px 0 0}
   /* La puertita del 25 va de primera y a todo lo ancho */
   .casilla.navidad{order:-1;grid-column:1/-1;aspect-ratio:auto;height:130px}
   .casilla.navidad .puerta{background:linear-gradient(120deg,#b97a22,#e9b64c 30%,#f7dc92 45%,#d69c36 65%,#a86c1c);border:2px solid var(--gold)}
@@ -456,6 +457,7 @@
     } else if (d.tipo === "regalos") {
       h += `<div class="texto">${esc(d.texto)}</div><ol class="regalos">` +
         d.regalos.map((src, i) => `<li><b>${i + 1}</b><img src="${esc(src)}" width="640" height="480" alt="Regalo ${i + 1}, envuelto en papel dorado"></li>`).join("") + `</ol>`;
+      if (d.final) h += `<p class="final">${esc(d.final)}</p>`;
     } else if (d.tipo === "foto") {
       if (d.imagen) h += `<img src="${esc(d.imagen)}" alt="" onerror="this.remove()">`;
       h += `<div class="texto">${esc(d.texto)}</div>`;
