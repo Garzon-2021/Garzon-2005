@@ -88,6 +88,11 @@
   .cupon .icono{width:44px;height:44px;color:var(--door);stroke-width:1.4}
   .icono{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
   .cupon .texto{font-size:1.1rem}
+  /* Día 24: póster a todo el ancho de la tarjeta */
+  .carta:has(.poster){background:#fff;padding:0}
+  .carta .poster img{display:block;margin:0;border-radius:18px 18px 0 0;box-shadow:none}
+  .poster{text-align:center;padding-bottom:26px}
+  .poster .boton{margin-top:0}
   /* Día 23: cajita que lleva al wrapped */
   .cajita{text-align:center;padding:4px 0 8px}
   .cajita svg{display:block;width:150px;margin:18px auto 10px}
@@ -285,7 +290,7 @@
     lista: '<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5V2.5h6v1"/><path d="M8.5 9l1 1 2-2M8.5 14l1 1 2-2M13.5 9.5h2.5M13.5 14.5h2.5"/>',
     corazon: '<path d="M12 20s-7-4.3-8.9-8.6C1.8 8.3 3.7 5 7 5c1.9 0 3.3 1 4.1 2.2h1.8C13.7 6 15.1 5 17 5c3.3 0 5.2 3.3 3.9 6.4C19 15.7 12 20 12 20z"/>',
   };
-  const nombresTipo = { wrapped:"Nuestro año", moto:"Sorpresa", valecomida:"Vale", lista:"Plan", carta:"Carta", cancion:"Canción", cupon:"Vale", foto:"Recuerdo", reto:"Reto" };
+  const nombresTipo = { wrapped:"Nuestro año", moto:"Sorpresa", valecomida:"Vale", lista:"Plan", carta:"Carta", cancion:"Canción", cupon:"Vale", foto:"Recuerdo", reto:"Reto", poster:"Amor" };
 
   document.getElementById("nombre").textContent = CONFIG.nombre;
 
@@ -363,7 +368,7 @@
     b.className = "casilla";
     b.setAttribute("aria-label", "Día " + n);
     const bloq = !desbloqueado(n), visto = abiertos.includes(n) && !bloq;
-    const tipoIcono = info.tipo === "valecomida" ? "cupon" : info.tipo === "moto" ? "corazon" : info.tipo;
+    const tipoIcono = info.tipo === "valecomida" ? "cupon" : info.tipo === "moto" || info.tipo === "poster" ? "corazon" : info.tipo;
     b.innerHTML = `<div class="giro">
         <div class="puerta"><span class="lazo">${svg(bloq ? ICON.candado : ICON.regalo)}</span><span class="num">${n}</span>${visto ? `<span class="visto">${svg(ICON.corazon)}</span>` : ""}</div>
         <div class="dentro">${svg(ICON[tipoIcono] || ICON.regalo)}<small>${nombresTipo[info.tipo] || "Sorpresa"}</small></div>
@@ -400,6 +405,12 @@
         <span class="etiqueta">Día ${d.dia} · ${esc(nombresTipo.wrapped)}</span>
         <svg viewBox="0 0 160 140" aria-hidden="true"><g class="tapa"><path d="M80 40C62 40 44 34 44 21c0-10 11-15 20-10 9 5 16 29 16 29zm0 0c18 0 36-6 36-19 0-10-11-15-20-10-9 5-16 29-16 29z" fill="none" stroke="#f2c46d" stroke-width="7" stroke-linejoin="round"/><rect x="16" y="40" width="128" height="28" rx="6" fill="#a3213f"/><rect x="68" y="40" width="24" height="28" fill="#f2c46d"/></g><path d="M26 72h108v54a8 8 0 0 1-8 8H34a8 8 0 0 1-8-8z" fill="#7f1630"/><path d="M68 72h24v62H68z" fill="#f2c46d"/></svg>
         <h2>${esc(d.titulo)}</h2><a class="boton" href="wrapped.html${location.search}">${esc(d.boton)}</a></div>`);
+      return;
+    }
+    if (d.tipo === "poster") {
+      abrirModal(`<button class="cerrar" aria-label="Cerrar">×</button><div class="poster">
+        <img src="${esc(d.imagen)}" alt="${esc(d.texto)}">
+        <a class="boton" href="${esc(d.imagen)}" download="amor.jpg">${esc(d.boton)}</a></div>`);
       return;
     }
     let h = `<button class="cerrar" aria-label="Cerrar">×</button>

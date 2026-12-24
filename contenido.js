@@ -7,6 +7,7 @@
 //    "cancion" -> una canción (titulo, artista, mensaje y enlace o spotify)
 //    "cupon"   -> un vale canjeable (ej: "Vale por una cena")
 //    "foto"    -> una foto (pon la imagen en la carpeta /fotos)
+//    "poster"  -> una imagen a todo el ancho de la tarjeta, con botón para guardarla
 //    "reto"    -> un pequeño reto o pregunta
 //    "lista"   -> ella escribe una lista (se guarda en su celular, la manda por WhatsApp o como imagen)
 //
@@ -175,6 +176,9 @@ const DIAS = [
       "Lo siento por todas las peleas que hemos tenido y los malentendidos que no hemos sabido resolver, solo quiero decirte que te amo con toda mi alma.",
     ] },
 
-  { dia: 24, tipo: "carta", titulo: "Feliz Navidad, mi amor ❤️",
-    texto: "Llegamos al último día.\n\nEspero que cada puertita te haya sacado una sonrisa, porque tú me sacas mil todos los días.\n\nTe amo más de lo que cabe en 24 cartitas.\n\nFeliz Navidad." },
+  // Día 24: póster "AMOR" con sus fotos y 1 Corintios 13:4-8 (NVI). Todo el texto va dentro de la imagen.
+  { dia: 24, tipo: "poster", titulo: "Amor",
+    imagen: "fotos/dia24-amor.jpg",
+    texto: "AMOR [sustantivo]. El amor es paciente, es bondadoso. El amor no es envidioso ni presumido ni orgulloso. No se comporta con rudeza, no es egoísta, no se enoja fácilmente, no guarda rencor. El amor no se deleita en la maldad, sino que se regocija con la verdad. Todo lo disculpa, todo lo cree, todo lo espera, todo lo soporta. El amor jamás se extingue. 1 Corintios 13:4-8",
+    boton: "Guardar el póster" },
 ];
