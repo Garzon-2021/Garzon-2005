@@ -9,6 +9,7 @@
 //    "foto"    -> una foto (pon la imagen en la carpeta /fotos)
 //    "poster"  -> una imagen a todo el ancho de la tarjeta, con botón para guardarla
 //    "reto"    -> un pequeño reto o pregunta
+//    "regalos" -> los regalos envueltos, numerados en el orden en que los va a abrir
 //    "lista"   -> ella escribe una lista (se guarda en su celular, la manda por WhatsApp o como imagen)
 //
 //  Campos opcionales:
@@ -18,6 +19,8 @@
 //              el ID es 4iV5W9uYEdYUVa79Axb7Rh
 //    imagen  : ruta de la foto, ej: "fotos/dia5.jpg"
 //
+//    oculto  : true -> la puertita ni siquiera aparece en el calendario hasta su fecha
+//
 //  Usa \n para hacer saltos de línea en los textos.
 // =====================================================================
 
@@ -26,7 +29,7 @@ const CONFIG = {
   firma: "Tu novio que te adora", // 👈 cómo firmas
   anio: 2026,                  // año del calendario
   whatsapp: "573246699629",    // tu número de WhatsApp (sin + ni espacios) para que te lleguen sus respuestas
-  diasListos: 24,              // cada día se abre solo a las 12:00 a. m. de su fecha (hora del celular).
+  diasListos: 25,              // cada día se abre solo a las 12:00 a. m. de su fecha (hora del celular).
                                //    Bájalo si quieres mantener cerrados los días que aún no están listos.
 };
 
@@ -181,4 +184,16 @@ const DIAS = [
     imagen: "fotos/dia24-amor.jpg",
     texto: "AMOR [sustantivo]. El amor es paciente, es bondadoso. El amor no es envidioso ni presumido ni orgulloso. No se comporta con rudeza, no es egoísta, no se enoja fácilmente, no guarda rencor. El amor no se deleita en la maldad, sino que se regocija con la verdad. Todo lo disculpa, todo lo cree, todo lo espera, todo lo soporta. El amor jamás se extingue. 1 Corintios 13:4-8",
     boton: "Guardar el póster" },
+
+  // Día 25: no aparece en el calendario hasta el 25 de diciembre a las 12:00 a. m.
+  { dia: 25, tipo: "regalos", oculto: true, titulo: "Espero te gusten tus regalitos, mi vida",
+    texto: "Este es el orden en el que los vas a abrir:",
+    regalos: [
+      "fotos/dia25-regalo-1.webp",
+      "fotos/dia25-regalo-2.webp",
+      "fotos/dia25-regalo-3.webp",
+      "fotos/dia25-regalo-4.webp",
+      "fotos/dia25-regalo-5.webp",
+      "fotos/dia25-regalo-6.webp",
+    ] },
 ];

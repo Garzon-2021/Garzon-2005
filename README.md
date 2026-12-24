@@ -1,6 +1,6 @@
 # 🎄 Calendario de Adviento
 
-Una página con 24 puertitas que se abren una por día (del 1 al 24 de diciembre), cada una con un detalle: cartas, canciones, vales, fotos o retos.
+Una página con 24 puertitas que se abren una por día (del 1 al 24 de diciembre), cada una con un detalle: cartas, canciones, vales, fotos o retos. El 25 aparece una puertita extra con los regalos.
 
 ## Cómo personalizarlo
 
